@@ -1,0 +1,1547 @@
+<!DOCTYPE html><html lang="cs"><head><!-- Consent Mode v2: bez souhlasu Google necookuje (musí být před GTM) --><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+      wait_for_update: 500,
+    });
+    gtag('set', 'ads_data_redaction', true);
+    try {
+      var c = JSON.parse(localStorage.getItem('rf-consent'));
+      if (c) gtag('consent', 'update', {
+        analytics_storage: c.analytics ? 'granted' : 'denied',
+        ad_storage: c.marketing ? 'granted' : 'denied',
+        ad_user_data: c.marketing ? 'granted' : 'denied',
+        ad_personalization: c.marketing ? 'granted' : 'denied',
+      });
+    } catch (e) {}
+  </script><meta name="robots" content="noindex, nofollow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Blog &amp; Tipy o podlahách Praha | RuzaFloors</title><meta name="robots" content="noindex"><meta name="description" content="Denní tipy, fakta a rady o podlahách, schodech a garáži od profesionálů RuzaFloors Praha. Jak vybrat správnou podlahu, ošetřit ji a ušetřit."><meta name="keywords" content="tipy podlahy, jak vybrat podlahu, vinyl tipy, dřevěné podlahy rady, schody tipy, epoxid garáž, podlahy blog, ruzafloors blog"><meta name="author" content="RuzaFloors"><link rel="canonical" href="https://www.ruzafloors.cz/blog"><meta property="og:title" content="Blog &amp; Tipy o podlahách | RuzaFloors Praha"><meta property="og:description" content="Denní tipy a zajímavosti o podlahách, schodech a epoxidových stěrkách od pražských podlahářů."><meta property="og:image" content="https://www.ruzafloors.cz/img/logo_ruzafloors.png"><meta property="og:url" content="https://www.ruzafloors.cz/blog"><meta property="og:type" content="blog"><meta property="og:site_name" content="RuzaFloors"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blog &amp; Tipy o podlahách | RuzaFloors Praha"><meta name="twitter:description" content="Denní tipy a zajímavosti o podlahách, schodech a epoxidových stěrkách."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="schody.css"><style>
+        :root {
+            --ink: #1A1510;
+            --ink2: #2E2820;
+            --ink3: #42392E;
+            --bg: #F7F3EC;
+            --bg2: #EFE9DE;
+            --bg3: #E7DFD0;
+            --w: #FFFFFF;
+            --red: #B83A3A;
+            --rl: #C85858;
+            --rm: #A03030;
+            --st: #7C746A;
+            --st2: #9E9488;
+            --t: .28s ease;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
+        body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--ink); overflow-x: clip; }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; height: auto; }
+
+        /* MOBILE NAV PANEL FIX */
+        .npanel {
+            display: none;
+            position: fixed;
+            top: 68px;
+            left: 0; right: 0;
+            z-index: 799;
+            background: #2E2820;
+            border-bottom: 2px solid var(--red);
+            padding: 12px 5% 18px;
+        }
+        .npanel.open { display: block; }
+        .npanel ul { list-style: none; display: flex; flex-direction: column; gap: 0; }
+        .npanel ul li a { display: block; padding: 12px 6px; font-size: .87rem; font-weight: 500; color: rgba(255,255,255,.7); border-bottom: 1px solid rgba(255,255,255,.06); }
+        .npanel ul li a:hover { color: #fff; }
+        .npanel-cta { margin-top: 12px; display: block; background: var(--red); color: #fff; text-align: center; padding: 13px; border-radius: 6px; font-size: .85rem; font-weight: 600; }
+
+        /* BLOG HERO */
+        .blog-hero {
+            background: linear-gradient(135deg, #1A1510 0%, #2E2820 60%, #3d2f22 100%);
+            padding: 120px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .blog-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(184,58,58,.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .blog-hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(184,58,58,.15);
+            border: 1px solid rgba(184,58,58,.3);
+            color: #e89090;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+        .blog-hero-eyebrow::before {
+            content: '';
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #e89090;
+            animation: blink 2s ease-in-out infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+        .blog-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.12;
+            margin-bottom: 16px;
+        }
+        .blog-hero h1 em { color: #e89090; font-style: italic; }
+        .blog-hero p {
+            color: rgba(255,255,255,.6);
+            font-size: 1.05rem;
+            max-width: 520px;
+            margin: 0 auto 32px;
+            line-height: 1.65;
+        }
+
+        /* CATEGORY PILLS */
+        .cat-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .cat-pill {
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255,255,255,.18);
+            color: rgba(255,255,255,.75);
+            font-size: .82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .22s ease;
+            background: rgba(255,255,255,.06);
+            font-family: 'Outfit', sans-serif;
+        }
+        .cat-pill:hover, .cat-pill.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* MAIN LAYOUT */
+        .blog-main {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* TODAY'S TIP */
+        .tip-dne-wrap {
+            margin-top: -36px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .tip-dne-card {
+            background: var(--w);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(26,21,16,.12), 0 0 0 1px rgba(26,21,16,.05);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        @media(max-width:768px){ .tip-dne-card { grid-template-columns: 1fr; } }
+
+        .tip-dne-left {
+            padding: 40px 44px;
+        }
+        .tip-dne-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(184,58,58,.08);
+            color: var(--red);
+            font-size: .74rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(184,58,58,.2);
+        }
+        .tip-dne-date {
+            font-size: .82rem;
+            color: var(--st);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tip-dne-left h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+        .tip-dne-left p {
+            font-size: .93rem;
+            color: var(--ink3);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .tip-dne-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: .78rem;
+            color: var(--st);
+        }
+        .tip-dne-cat-tag {
+            background: var(--bg2);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: var(--ink3);
+            font-size: .74rem;
+        }
+        .tip-dne-right {
+            background: linear-gradient(135deg, #1A1510 0%, #2E2820 100%);
+            padding: 40px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .tip-dne-right::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: rgba(184,58,58,.12);
+        }
+        .tip-dne-right::after {
+            content: '';
+            position: absolute;
+            bottom: -30px; left: -30px;
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background: rgba(184,58,58,.08);
+        }
+        .tip-dne-right-title {
+            font-size: .74rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.45);
+            margin-bottom: 12px;
+        }
+        .tip-dne-fact {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: #fff;
+            line-height: 1.55;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .tip-dne-fact strong { color: #e89090; }
+        .tip-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--red);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: .84rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+            transition: background .2s, transform .2s;
+            position: relative;
+            z-index: 1;
+            width: fit-content;
+        }
+        .tip-cta:hover { background: var(--rm); transform: translateY(-2px); }
+
+        /* SECTION TITLE */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .section-label h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--bg3);
+        }
+
+        /* BLOG GRID */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .blog-card {
+            background: var(--w);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(26,21,16,.07), 0 0 0 1px rgba(26,21,16,.04);
+            transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            animation: cardIn .4s ease both;
+        }
+        @keyframes cardIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(26,21,16,.12);
+        }
+        .blog-card-top {
+            padding: 22px 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .blog-card-cat {
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .cat-vinyl    { background: #EDF5FF; color: #1D5FAD; }
+        .cat-drevo    { background: #FFF4E6; color: #8A4B00; }
+        .cat-schody   { background: #F3EEFF; color: #5B2D9E; }
+        .cat-udrzba   { background: #EDFFF4; color: #1A7A43; }
+        .cat-design   { background: #FFF0F5; color: #9C1853; }
+        .cat-epoxid   { background: #FFF8EC; color: #8A5A00; }
+        .cat-cena     { background: #F0FFF4; color: #1A6435; }
+        .cat-obecne   { background: #F3F4F6; color: #374151; }
+
+        .blog-card-date { font-size: .73rem; color: var(--st2); }
+        .blog-card-body { padding: 14px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+        .blog-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+        .blog-card-excerpt {
+            font-size: .83rem;
+            color: var(--ink3);
+            line-height: 1.6;
+            flex: 1;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .blog-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--bg3);
+            font-size: .75rem;
+            color: var(--st);
+        }
+        .blog-card-read {
+            color: var(--red);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .blog-card-read::after { content: '→'; transition: transform .2s; }
+        .blog-card:hover .blog-card-read::after { transform: translateX(3px); }
+
+        /* MODAL */
+        .blog-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26,21,16,.65);
+            backdrop-filter: blur(10px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+        }
+        .blog-modal-overlay.open { opacity: 1; pointer-events: auto; }
+        .blog-modal {
+            background: var(--w);
+            border-radius: 20px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 48px;
+            box-shadow: 0 32px 100px rgba(26,21,16,.25);
+            position: relative;
+            transform: translateY(20px) scale(.97);
+            transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+        }
+        .blog-modal-overlay.open .blog-modal { transform: none; }
+        .blog-modal::-webkit-scrollbar { width: 4px; }
+        .blog-modal::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+        .blog-modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--bg2);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s;
+        }
+        .blog-modal-close:hover { background: var(--bg3); }
+        .blog-modal-close svg { width: 16px; height: 16px; stroke: var(--ink); fill: none; stroke-width: 2.5; stroke-linecap: round; }
+        .blog-modal-cat-badge {
+            font-size: .73rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            padding: 5px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .blog-modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+        .blog-modal-meta {
+            font-size: .8rem;
+            color: var(--st);
+            margin-bottom: 28px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .blog-modal-body {
+            font-size: .93rem;
+            color: var(--ink2);
+            line-height: 1.78;
+        }
+        .blog-modal-body p { margin-bottom: 14px; }
+        .blog-modal-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--ink);
+            margin: 22px 0 10px;
+        }
+        .blog-modal-body ul {
+            margin: 10px 0 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .blog-modal-body ul li::marker { color: var(--red); }
+        .blog-modal-body strong { color: var(--ink); }
+        .blog-modal-cta {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--bg3);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--red);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: .88rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+            transition: background .2s, transform .2s;
+        }
+        .btn-primary:hover { background: var(--rm); transform: translateY(-1px); }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg2);
+            color: var(--ink);
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: .88rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+            transition: background .2s;
+        }
+        .btn-secondary:hover { background: var(--bg3); }
+
+        /* LOAD MORE */
+        .load-more-wrap {
+            text-align: center;
+            margin-top: 8px;
+        }
+        .load-more-btn {
+            padding: 13px 32px;
+            border-radius: 50px;
+            border: 2px solid rgba(26,21,16,.15);
+            background: transparent;
+            color: var(--ink);
+            font-size: .88rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: all .25s ease;
+        }
+        .load-more-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(184,58,58,.04);
+        }
+        .load-more-btn.hidden { display: none; }
+
+        /* NEWSLETTER STRIP */
+        .newsletter-strip {
+            background: linear-gradient(135deg, #1A1510 0%, #2E2820 100%);
+            border-radius: 20px;
+            padding: 44px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .newsletter-strip::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: rgba(184,58,58,.1);
+        }
+        .newsletter-strip-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .newsletter-strip-text p {
+            font-size: .88rem;
+            color: rgba(255,255,255,.55);
+            max-width: 360px;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        .newsletter-input {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255,255,255,.15);
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: .88rem;
+            outline: none;
+            min-width: 220px;
+            transition: border-color .2s;
+        }
+        .newsletter-input::placeholder { color: rgba(255,255,255,.38); }
+        .newsletter-input:focus { border-color: rgba(184,58,58,.6); }
+        .newsletter-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: .88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .newsletter-btn:hover { background: var(--rm); }
+
+        /* STATS BAR */
+        .stats-bar {
+            display: flex;
+            gap: 0;
+            background: var(--w);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(26,21,16,.07);
+            overflow: hidden;
+            margin-bottom: 48px;
+        }
+        .stat-item {
+            flex: 1;
+            padding: 22px 20px;
+            text-align: center;
+            border-right: 1px solid var(--bg3);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1;
+        }
+        .stat-label { font-size: .76rem; color: var(--st); margin-top: 4px; }
+
+        @media(max-width:600px){
+            .stats-bar { flex-wrap: wrap; }
+            .stat-item { flex: 1 0 50%; border-right: 1px solid var(--bg3); }
+            .stat-item:nth-child(2) { border-right: none; }
+            .newsletter-strip { padding: 32px 24px; }
+            .tip-dne-left { padding: 28px 24px; }
+            .tip-dne-right { padding: 28px 24px; }
+            .blog-modal { padding: 28px 20px; }
+        }
+    </style><script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "RuzaFloors Blog – Tipy o podlahách",
+        "description": "Denní tipy, fakta a rady o podlahách, schodech, garáži a epoxidových stěrkách od profesionálů RuzaFloors Praha.",
+        "url": "https://www.ruzafloors.cz/blog",
+        "publisher": {
+            "@type": "LocalBusiness",
+            "name": "RuzaFloors",
+            "telephone": "+420776830821",
+            "address": { "@type": "PostalAddress", "addressLocality": "Praha", "addressCountry": "CZ" }
+        }
+    }
+    </script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>.cc{z-index:1000;width:min(440px,100vw - 32px);font-family:var(--font-sans,system-ui, sans-serif);position:fixed;inset:auto 16px 16px auto}.cc[hidden]{display:none}.cc__box{border:1px solid var(--line,#e5ddd0);color:var(--ink,#14100d);background:#fff;border-radius:18px;padding:22px 22px 18px;box-shadow:0 18px 50px #14100d2e}.cc__title{font-family:var(--font-serif,Georgia, serif);margin:0;font-size:1.2rem;font-weight:600}.cc__text{color:var(--muted,#6e665c);margin:8px 0 0;font-size:.9rem;line-height:1.55}.cc__text a{color:var(--red,#c83c3c)}.cc__prefs{gap:10px;margin-top:14px;display:grid}.cc__prefs[hidden]{display:none}.cc__opt{cursor:pointer;align-items:flex-start;gap:10px;font-size:.88rem;line-height:1.4;display:flex}.cc__opt input{accent-color:var(--red,#c83c3c);flex:none;width:16px;height:16px;margin-top:3px}.cc__btns{flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;display:flex}.cc__btns .btn{padding:10px 18px;font-size:.9rem}.cc__btns [hidden]{display:none}.cc__link{color:var(--ink,#14100d);font:inherit;cursor:pointer;background:0 0;border:0;padding:8px 6px;font-size:.9rem;text-decoration:underline}body.has-cc #ai-fab{visibility:hidden}@media (width<=560px){.cc{width:auto;inset:auto 8px 8px}.cc__btns .btn{flex:1;justify-content:center}}
+</style></head><body><nav id="nav"><a class="logo" href="index.html"><img src="img/logo_ruzafloors.svg" alt="RuzaFloors" height="52"></a><ul class="nl"><li><a href="index.html">Domů</a></li><li><a href="podlahy.html">Podlahy</a></li><li><a href="schody.html">Schody</a></li><li><a href="nivelace.html">Vyrovnání podkladu</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="blog.html" class="active-nav">Blog</a></li><li><a href="index.html#kontakt">Kontakt</a></li><li><a href="index.html" onclick="sessionStorage.setItem('openM','1')" class="ncta">Zaměření zdarma</a></li></ul><button class="hbg" id="hbg" onclick="toggleNav()"><span></span><span></span><span></span></button></nav><div class="npanel" id="nl"><ul><li><a href="index.html">Domů</a></li><li><a href="podlahy.html">Podlahy</a></li><li><a href="schody.html">Schody</a></li><li><a href="nivelace.html">Vyrovnání podkladu</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="blog.html">Blog</a></li><li><a href="index.html#kontakt">Kontakt</a></li></ul><a class="npanel-cta" href="index.html">Zaměření zdarma →</a></div><section class="blog-hero"><div class="blog-hero-eyebrow">Aktualizováno každý den</div><h1>Blog & <em>Tipy</em><br>o podlahách</h1><p>Denní dávka odborných rad, zajímavostí a faktů o podlahách, schodech a garáži – od pražských podlahářů s 10+ lety praxe.</p><div class="cat-pills" id="cat-pills"><button class="cat-pill active" data-cat="vse" onclick="filterCat(this,'vse')">Vše</button><button class="cat-pill" data-cat="vinyl" onclick="filterCat(this,'vinyl')">Vinyl</button><button class="cat-pill" data-cat="drevo" onclick="filterCat(this,'drevo')">Dřevo & parkety</button><button class="cat-pill" data-cat="schody" onclick="filterCat(this,'schody')">Schody</button><button class="cat-pill" data-cat="epoxid" onclick="filterCat(this,'epoxid')">Epoxid & garáže</button><button class="cat-pill" data-cat="udrzba" onclick="filterCat(this,'udrzba')">Údržba</button><button class="cat-pill" data-cat="design" onclick="filterCat(this,'design')">Design & trendy</button><button class="cat-pill" data-cat="cena" onclick="filterCat(this,'cena')">Ceny & kalkulace</button></div></section><div class="blog-main"><!-- TIP DNE --><div class="tip-dne-wrap" id="tip-dne-wrap"></div><!-- STATS --><div class="stats-bar"><div class="stat-item"><div class="stat-num">150+</div><div class="stat-label">Odborných článků</div></div><div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Let praxe</div></div><div class="stat-item"><div class="stat-num">365</div><div class="stat-label">Nový tip každý den</div></div><div class="stat-item"><div class="stat-num">Praha</div><div class="stat-label">& Středočeský kraj</div></div></div><!-- ARCHIVE GRID --><div class="section-label"><h2 id="grid-title">Poslední tipy</h2></div><div class="blog-grid" id="blog-grid"></div><div class="load-more-wrap"><button class="load-more-btn" id="load-more-btn" onclick="loadMore()">Načíst další tipy</button></div><!-- NEWSLETTER --><div class="newsletter-strip"><div class="newsletter-strip-text"><h3>Chcete tipy přímo do e-mailu?</h3><p>Jednou týdně pošleme výběr nejlepších rad o podlahách. Bez spamu, odhlásit se lze kdykoliv.</p></div><div class="newsletter-form"><input type="email" class="newsletter-input" placeholder="vas@email.cz" id="nl-email"><button class="newsletter-btn" onclick="subscribeNL()">Odebírat tipy</button></div></div></div><div class="blog-modal-overlay" id="blog-modal-overlay" onclick="closeBlogModal(event)"><div class="blog-modal" id="blog-modal"><button class="blog-modal-close" onclick="closeBlogModal()" aria-label="Zavřít"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button><div id="blog-modal-content"></div></div></div><style>
+        .active-nav { color: var(--red) !important; font-weight: 600 !important; }
+    </style><script>
+    /* ═══════════════════════════════════════════
+       DATABÁZE TIPŮ / ČLÁNKŮ
+       ═══════════════════════════════════════════ */
+    const TIPS = [
+        // === VINYL ===
+        {
+            id: 1, cat: 'vinyl', catLabel: 'Vinyl', catClass: 'cat-vinyl',
+            title: 'Proč je vinyl dnes nejoblíbenější podlahou v Praze?',
+            excerpt: 'Za posledních 5 let se vinyl stal absolutní jedničkou pražských domácností. Zjistěte proč si ho volí architekti i majitelé bytů před parketami.',
+            readTime: '3 min',
+            content: `<p>Vinylové podlahy prošly za poslední dekádu neuvěřitelnou transformací. Dnes se jedná o <strong>technologicky vyspělé produkty</strong>, které svou kvalitou překonávají mnoho tradičních materiálů.</p>
+            <h3>Proč vinyl vítězí?</h3>
+            <ul>
+                <li><strong>Vodotěsnost</strong> – na rozdíl od laminátů nebo parket vinyl nezbobtná ani při přímém kontaktu s vodou. Ideální do kuchyní a koupelen.</li>
+                <li><strong>Teplý na dotyk</strong> – moderní vinylové podlahy jsou podstatně teplejší než dlažba, a přesto vypadají podobně luxusně.</li>
+                <li><strong>Jednoduchá údržba</strong> – stačí vytřít vlhkým mopem. Žádné ošetřování olejem ani laky.</li>
+                <li><strong>Odolnost vůči škrábancům</strong> – vrchní ochranná vrstva (wear layer) je u kvalitního vinylu 0,3–0,7 mm tlustá a vydrží roky v přijatelném stavu i s domácími zvířaty.</li>
+                <li><strong>Přesná imitace přírodních materiálů</strong> – moderní tisk dokáže napodobit dřevo nebo kámen tak věrně, že je na první pohled nepoznáte.</li>
+            </ul>
+            <h3>Lepený nebo plovoucí?</h3>
+            <p>Lepený vinyl (LVT) se přilepí přímo na podklad a je tenký (2–5 mm). Plovoucí SPC/WPC má klikový spoj, je silnější a lépe zvukově izoluje. Pro byty v paneláku doporučujeme plovoucí, pro komerční prostory lepený.</p>
+            <p>Ve firmě RuzaFloors pokládáme oba typy a rádi vám poradíme, co je pro váš konkrétní prostor nejlepší.</p>`
+        },
+        {
+            id: 2, cat: 'vinyl', catLabel: 'Vinyl', catClass: 'cat-vinyl',
+            title: 'SPC vs. WPC vinyl: Jaký je rozdíl a co zvolit?',
+            excerpt: 'Na trhu jsou desítky druhů vinylových podlah. Tyto dvě zkratky se objevují nejčastěji – ale co přesně znamenají a která je pro vás lepší?',
+            readTime: '4 min',
+            content: `<p>Při výběru vinylové podlahy narazíte na dvě hlavní kategorie: <strong>SPC (Stone Polymer Composite)</strong> a <strong>WPC (Wood Polymer Composite)</strong>. Každá má své přednosti.</p>
+            <h3>SPC vinyl</h3>
+            <ul>
+                <li>Jádro z kamenného prášku a plastů – velmi tvrdé a stálé</li>
+                <li>Odolnější vůči tlaku a teplotním výkyvům</li>
+                <li>Tenčí (4–6 mm celkem), nižší pod nohama</li>
+                <li>Ideální pro komerční prostory, restaurace, kanceláře</li>
+            </ul>
+            <h3>WPC vinyl</h3>
+            <ul>
+                <li>Jádro s dřevěnými vlákny a plastů – měkčí, teplejší</li>
+                <li>Lepší zvukový útlum (tišší chůze)</li>
+                <li>Silnější (6–12 mm celkem), komfortnější na dlouhodobý stoj</li>
+                <li>Ideální pro rodinné domy, ložnice, obývací pokoje</li>
+            </ul>
+            <p><strong>Naše doporučení:</strong> Pro byt v paneláku s dětmi a domácími zvířaty volte WPC. Pro komerční provoz nebo prostor s větší vlhkostí SPC.</p>`
+        },
+        {
+            id: 3, cat: 'vinyl', catLabel: 'Vinyl', catClass: 'cat-vinyl',
+            title: 'Jak správně připravit podklad před pokládkou vinylu?',
+            excerpt: 'Správná příprava podkladu rozhoduje o výsledku celé zakázky. Přečtěte si, co profesionální podlahář kontroluje ještě před první dlaždičkou.',
+            readTime: '5 min',
+            content: `<p>Podklad je základ – doslova. I ta nejdražší vinylová podlaha bude vypadat špatně a brzy se zvedne, pokud je pod ní nerovný nebo vlhký beton.</p>
+            <h3>Co kontrolujeme před pokládkou:</h3>
+            <ul>
+                <li><strong>Rovinnost</strong> – tolerance max. 2 mm na 2 m lati. Větší odchylky řeší nivelační hmota.</li>
+                <li><strong>Vlhkost</strong> – u betonové desky max. 4,5 % (měříme CM-přístroji). Vyšší vlhkost způsobí vydutí podlahy.</li>
+                <li><strong>Pevnost</strong> – podklad musí být suchý, pevný, bez prachu a mastných skvrn.</li>
+                <li><strong>Teplota</strong> – materiál i místnost by měly mít min. 15 °C při pokládce.</li>
+            </ul>
+            <h3>Klimatizace materiálu</h3>
+            <p>Vinyl je třeba nejméně <strong>48 hodin před pokládkou akklimatizovat v místnosti</strong>, kde bude instalován. Díky tomu se materiál přizpůsobí teplotě a předejde se pozdějšímu roztažení či smrštění.</p>
+            <p>U nás v RuzaFloors je příprava podkladu samozřejmou součástí každé zakázky – nikdy nespěcháme a nešidíme přípravu.</p>`
+        },
+        {
+            id: 4, cat: 'vinyl', catLabel: 'Vinyl', catClass: 'cat-vinyl',
+            title: '5 věcí, které kazí vinyl v prvním roce',
+            excerpt: 'Nová vinylová podlaha a za rok vypadá zoufale? Znáte ty nejčastější chyby, které způsobují předčasné opotřebení a poškození?',
+            readTime: '3 min',
+            content: `<p>Vinyl je odolný – ale ne neničitelný. Zde je 5 nejčastějších chyb, které zkracují životnost podlahy.</p>
+            <h3>1. Přímé sluneční záření</h3>
+            <p>Intenzivní UV záření způsobuje vyblednutí barev a deformaci. Použijte žaluzie nebo film na okna.</p>
+            <h3>2. Gumové podložky pod nábytkem</h3>
+            <p>Plastifikátory z gumy reagují s vinylem a zanechávají trvalé šedivé skvrny. Používejte filcové nebo plstěné podložky.</p>
+            <h3>3. Ostré body nábytku bez ochrany</h3>
+            <p>Nožky od židlí a stolů zanechávají bodové otisky. Nasaďte ochranné podložky na každou nožku.</p>
+            <h3>4. Čisticí prostředky s voskem</h3>
+            <p>Vinyl nepotřebuje voskování – vosk zanechává šedý film a podlaha ztrácí přirozený lesk.</p>
+            <h3>5. Parkování těžkých předmětů</h3>
+            <p>Lednička, pračka nebo těžká skříň na jednom místě způsobují trvalé vtlačení. Použijte širší podložky k rozložení váhy.</p>`
+        },
+        // === DREVO ===
+        {
+            id: 5, cat: 'drevo', catLabel: 'Dřevo & parkety', catClass: 'cat-drevo',
+            title: 'Masiv vs. třívrstvá prkna: Která dřevěná podlaha se hodí pro vás?',
+            excerpt: 'Dřevo je nadčasové, ale výběr správného typu může být složitý. Porovnáváme masivní podlahy a třívrstvé parkety z pohledu ceny, trvanlivosti i montáže.',
+            readTime: '4 min',
+            content: `<p>Dřevěné podlahy přinášejí do domova přirozenou eleganci, teplo a unikátní kresbu. Ale který typ vybrat?</p>
+            <h3>Masivní podlaha</h3>
+            <ul>
+                <li>Deska z jednoho kusu dřeva (18–22 mm)</li>
+                <li>Lze brousit a renovovat opakovaně (5–7×)</li>
+                <li>Více reaguje na vlhkost a teplotu</li>
+                <li>Vhodná do domů s podlahovým vytápěním (speciální typy)</li>
+                <li>Vyšší cena, ale investice na desítky let</li>
+            </ul>
+            <h3>Třívrstvé parkety</h3>
+            <ul>
+                <li>Vrchní vrstva pravého dřeva (2–6 mm), zbytek překližka</li>
+                <li>Stabilnější – méně reaguje na vlhkost</li>
+                <li>Lze brousit 1–3× dle tloušťky dýhy</li>
+                <li>Ideální pro podlahové vytápění</li>
+                <li>Nižší cena, snadnější pokládka</li>
+            </ul>
+            <p><strong>Naše doporučení:</strong> Pro novostavbu s podlahovým vytápěním doporučujeme třívrstvé parkety. Pro rekonstrukci starých dřevěných podlah nebo prémiové projekty masiv.</p>`
+        },
+        {
+            id: 6, cat: 'drevo', catLabel: 'Dřevo & parkety', catClass: 'cat-drevo',
+            title: 'Jak ošetřit dřevěnou podlahu: olej nebo lak?',
+            excerpt: 'Výběr povrchové úpravy dřeva zásadně ovlivňuje, jak bude podlaha vypadat, jak se bude ošetřovat a jak dlouho vydrží. Vysvětlujeme rozdíl.',
+            readTime: '3 min',
+            content: `<p>Každá nová dřevěná podlaha potřebuje povrchovou ochranu. Dvě hlavní volby jsou lak a olej – oba mají své výhody.</p>
+            <h3>Lakovaná podlaha</h3>
+            <ul>
+                <li>Tvrdý ochranný film na povrchu</li>
+                <li>Vyšší odolnost vůči mechanickému poškození</li>
+                <li>Snadnější denní čištění – stačí vlhký mop</li>
+                <li>Při poškrábání je nutné přebrousit a přelakovat celou desku</li>
+                <li>Méně přirozený vzhled – „plastový" lesk</li>
+            </ul>
+            <h3>Olejovaná podlaha</h3>
+            <ul>
+                <li>Olej proniká do dřeva – přirozený, hedvábný vzhled</li>
+                <li>Škrábanec lze opravit lokálně bez broušení celé plochy</li>
+                <li>Nutná pravidelná údržba (1× ročně olejovat)</li>
+                <li>Méně odolná vůči vlhkosti a skvrnám</li>
+                <li>Oblíbená v designových projektech</li>
+            </ul>
+            <p>Ve firmě RuzaFloors pracujeme s oběma typy. Rádi poradíme, co vyhovuje vašemu životnímu stylu.</p>`
+        },
+        {
+            id: 7, cat: 'drevo', catLabel: 'Dřevo & parkety', catClass: 'cat-drevo',
+            title: 'Nejkrásnější druhy dřeva pro podlahy: průvodce',
+            excerpt: 'Dub, jasan, ořech nebo třeba bambus? Každé dřevo má svou duši a charakteristiku. Přinášíme přehled nejpopulárnějších druhů a jejich vlastností.',
+            readTime: '5 min',
+            content: `<p>Výběr dřeviny je jedním z nejdůležitějších rozhodnutí při rekonstrukci podlahy. Každý druh má unikátní vzhled, tvrdost a chování.</p>
+            <h3>🟤 Dub – král parket</h3>
+            <p>Dub je nejoblíbenější volbou v ČR. Nabízí skvělý poměr tvrdosti, krásy a dostupnosti. Barva od světle béžové po tmavě hnědou, bohatá kresba.</p>
+            <h3>🟡 Jasan</h3>
+            <p>Světlejší než dub, jemnější kresba. Velmi tvrdý a pružný – odolný vůči nárazu. Oblíbený do moderních interiérů ve Skandinávském stylu.</p>
+            <h3>⚫ Ořech</h3>
+            <p>Luxusní tmavě hnědé dřevo s výraznou kresbou. Měkčí než dub, ale exkluzivní vzhled. Vynikající do moderních a industriálních interiérů.</p>
+            <h3>🌿 Bambus</h3>
+            <p>Technicky tráva, ale jako podlaha funguje výborně. Velmi tvrdý, ekologický, rychle obnovitelný. Charakteristický vzdušný vzhled.</p>
+            <p>Poradíme vám s výběrem přímo na místě – při bezplatném zaměření vám ukážeme vzorníky a doporučíme vhodný druh pro váš prostor.</p>`
+        },
+        // === SCHODY ===
+        {
+            id: 8, cat: 'schody', catLabel: 'Schody', catClass: 'cat-schody',
+            title: 'Proč jsou vinylové schody lepší než koberec nebo dřevo?',
+            excerpt: 'Obklad schodů patří k nejdůležitějším rozhodnutím při rekonstrukci. Vinyl nabízí výhody, které koberec ani dřevo jednoduše nemají.',
+            readTime: '4 min',
+            content: `<p>Schody jsou místem, kde se denně pohybuje celá rodina. Výběr správného materiálu je proto klíčový z hlediska bezpečnosti, trvanlivosti i estetiky.</p>
+            <h3>Výhody vinylových schodů</h3>
+            <ul>
+                <li><strong>Bezpečnost</strong> – protiskluzová povrchová úprava snižuje riziko pádu</li>
+                <li><strong>Jednoduché čištění</strong> – žádné hluboké kobercové vlákno, kde se hromadí prach a roztoči</li>
+                <li><strong>Trvanlivost</strong> – odolnost vůči opotřebení i v místě nejvyšší zátěže (hrana stupně)</li>
+                <li><strong>Sladění s podlahou</strong> – stejný dekor jako podlaha, dokonalé vizuální propojení</li>
+                <li><strong>Bez lišt</strong> – moderní zpracování bez viditelných přechodů a spojů</li>
+            </ul>
+            <h3>Nevýhody koberce</h3>
+            <ul>
+                <li>Hromadí prach, bakterie a roztoče</li>
+                <li>Obtížně se čistí po znečištění</li>
+                <li>Vizuálně zastaralý ve většině moderních interiérů</li>
+            </ul>
+            <p>V RuzaFloors schody zaměříme a vyrobíme přesně na míru – včetně zahnutých a spirálových schodišť.</p>`
+        },
+        {
+            id: 9, cat: 'schody', catLabel: 'Schody', catClass: 'cat-schody',
+            title: 'Jak se měří a vyrábějí schody na míru?',
+            excerpt: 'Každé schodiště je jiné – rozměry, úhly, výšky. Přinášíme pohled do zákulisí výroby vinylových schodů na míru.',
+            readTime: '4 min',
+            content: `<p>Výroba schodů na míru není rutina – každé schodiště je unikátní. Přinášíme pohled za oponu.</p>
+            <h3>Krok 1: Zaměření</h3>
+            <p>Nejdůležitější fáze. Zaměříme každý stupeň individuálně – délku, šířku, výšku, úhel schodu i zábradlí. U šikmých nebo spirálových schodišť pořizujeme šablony.</p>
+            <h3>Krok 2: Výroba</h3>
+            <p>Na základě zaměření vyrobíme každý schod přesně na míru v dílně. Stupnice i podstupnice z vinylu se řežou CNC strojem pro přesné rozměry.</p>
+            <h3>Krok 3: Montáž</h3>
+            <p>Schody se lepí speciálním kontaktním lepidlem. Začínáme odspodu, pracujeme systematicky. Po vytvrzení ořezáváme přesahy.</p>
+            <p>Celý proces od zaměření do hotových schodů trvá obvykle <strong>7–14 dní</strong>.</p>`
+        },
+        {
+            id: 10, cat: 'schody', catLabel: 'Schody', catClass: 'cat-schody',
+            title: 'Bezpečnost schodiště: na co si dát pozor?',
+            excerpt: 'Schody jsou jedním z nejrizikovějších míst v domě. Přinášíme tipy, jak je udělat bezpečnými pro děti i seniory.',
+            readTime: '3 min',
+            content: `<p>Pády na schodišti patří k nejčastějším domácím úrazům. Správný výběr materiálu a provedení může riziko výrazně snížit.</p>
+            <h3>Protiskluzová úprava</h3>
+            <p>Vinylové schody mají v standardu protiskluzový povrch. U dřevěných schodů doporučujeme lakovat protiskluzovým lakem nebo přidat protiskluzové pásky na hranu stupně.</p>
+            <h3>Osvětlení</h3>
+            <p>Každé schodiště by mělo mít dostatečné osvětlení – ideálně vedené podél zábradlí nebo zabudované do schodů. Moderním řešením jsou LED pásky.</p>
+            <h3>Zábradlí</h3>
+            <p>Zábradlí musí být pevné a ve výšce 90 cm (zákon). Pro děti a seniory je vhodné přidat druhé madlo ve výšce 70 cm.</p>
+            <h3>Šířka stupně</h3>
+            <p>Optimální hloubka nášlapu je 27–30 cm, výška stupně 16–18 cm. Mimo tento rozsah jsou schody méně pohodlné a nebezpečnější.</p>`
+        },
+        // === EPOXID ===
+        {
+            id: 11, cat: 'epoxid', catLabel: 'Epoxid & garáže', catClass: 'cat-epoxid',
+            title: 'Epoxidová podlaha v garáži: vše, co potřebujete vědět',
+            excerpt: 'Epoxidová stěrka promění průměrnou garáž v profesionální dílnu nebo showroom. Jaké jsou možnosti, co to stojí a jak dlouho vydrží?',
+            readTime: '5 min',
+            content: `<p>Epoxidové podlahy jsou v garážích stále populárnější – a to oprávněně. Nabízejí kombinaci odolnosti, hygieny a estetiky, kterou žádný jiný materiál nemá.</p>
+            <h3>Proč epoxid do garáže?</h3>
+            <ul>
+                <li><strong>Odolnost vůči ropným produktům</strong> – benzín, olej a brzdová kapalina nezanechají trvalé skvrny</li>
+                <li><strong>Bezespárový povrch</strong> – žádné spáry, kde se hromadí nečistoty</li>
+                <li><strong>Extrémní pevnost v tlaku</strong> – snese váhu těžkých vozidel</li>
+                <li><strong>Snadné čištění</strong> – stačí mopp nebo tlakový hadice</li>
+                <li><strong>Estetika</strong> – dostupné v desítkách barev, efekty metalic, quartz nebo flake</li>
+            </ul>
+            <h3>Typy povrchů</h3>
+            <p><strong>Jednobarevný epoxid</strong> – nejdostupnější, profesionální vzhled.<br>
+            <strong>Flake (vločkový)</strong> – barevné vločky v matrixu, skrývá drobné nečistoty, populární volba.<br>
+            <strong>Metalic</strong> – luxusní perleťový efekt, každá plocha je unikát.</p>
+            <h3>Jak dlouho vydrží?</h3>
+            <p>Při správné přípravě podkladu a profesionální aplikaci <strong>10–20 let</strong>. Klíčová je příprava betonu – broušení a penetrace.</p>`
+        },
+        {
+            id: 12, cat: 'epoxid', catLabel: 'Epoxid & garáže', catClass: 'cat-epoxid',
+            title: 'Designová epoxidová stěrka do obývacího pokoje?',
+            excerpt: 'Epoxid není jen pro průmysl a garáže. Moderní designové stěrky dobývají luxusní pražské interiéry. Jak to funguje a co to stojí?',
+            readTime: '4 min',
+            content: `<p>Epoxidové stěrky se staly fenoménem luxusního bydlení. Jejich bezespárový, hladký povrch se skvěle hodí do moderních, minimalistických nebo industriálních interiérů.</p>
+            <h3>Designové stěrky vs. průmyslový epoxid</h3>
+            <p>Zatímco garážový epoxid je silný a odolný, designová stěrka (mikrocement, epoxidová mikrostěrka) je tenká (2–3 mm) a vysoce estetická. Dá se aplikovat i na stěny.</p>
+            <h3>Kde se hodí?</h3>
+            <ul>
+                <li>Minimalistické kuchyně a koupelny</li>
+                <li>Obývací pokoje s industriálním designem</li>
+                <li>Showroomy, kavárny, luxusní kanceláře</li>
+                <li>Spojení s vyhříváním podlahy</li>
+            </ul>
+            <h3>Nevýhody</h3>
+            <ul>
+                <li>Náchylnost k viditelným škrábancům (nutná ochrana)</li>
+                <li>Vyžaduje precizní přípravu podkladu</li>
+                <li>Vyšší cena oproti jiným podlahám</li>
+            </ul>
+            <p>Rádi připravíme ukázku a kalkulaci pro váš konkrétní prostor.</p>`
+        },
+        // === UDRZBA ===
+        {
+            id: 13, cat: 'udrzba', catLabel: 'Údržba', catClass: 'cat-udrzba',
+            title: 'Jak správně čistit vinylovou podlahu?',
+            excerpt: 'Vinyl je odolný, ale má svá pravidla. Špatné čisticí prostředky nebo příliš vlhký mop mohou podlahu nenávratně poškodit.',
+            readTime: '3 min',
+            content: `<p>Vinylová podlaha je relativně nenáročná na údržbu – ale i ona má svá pravidla. Tady je vše, co potřebujete vědět.</p>
+            <h3>Denní údržba</h3>
+            <ul>
+                <li>Zametat suchým mopem nebo vysávat (bez kartáčové lišty)</li>
+                <li>Odstraňovat prach a písek co nejdříve – abrazivní částice škrábají povrch</li>
+            </ul>
+            <h3>Týdenní čistění</h3>
+            <ul>
+                <li>Vlhký mop – minimum vody, vinyl nemá rád přebytečnou vlhkost u spojů</li>
+                <li>PH neutrální čisticí prostředek speciálně pro vinyl</li>
+                <li>Nikdy nepoužívejte: vosk, leštidlo, amoniak, louhy</li>
+            </ul>
+            <h3>Odstraňování skvrn</h3>
+            <ul>
+                <li><strong>Olej, tuk:</strong> odmašťovač, lehce vetřít a otřít</li>
+                <li><strong>Žvýkačka:</strong> zmrazit ledem, opatrně seškrábnout plastovou špachtlí</li>
+                <li><strong>Inkoust:</strong> isopropylalkohol na hadřík</li>
+                <li><strong>Rust/koroze:</strong> kyselina oxalová (zředěná)</li>
+            </ul>`
+        },
+        {
+            id: 14, cat: 'udrzba', catLabel: 'Údržba', catClass: 'cat-udrzba',
+            title: 'Renovace dřevěné podlahy: kdy brousit a kdy je čas na výměnu?',
+            excerpt: 'Stará dřevěná podlaha? Než ji vyhodíte, zvažte renovaci. Přinášíme kritéria, podle kterých poznáte, zda se broušení ještě vyplatí.',
+            readTime: '4 min',
+            content: `<p>Dřevěné podlahy jsou jednou z mála podlah, které lze opakovaně renovovat. Ale není broušení jako broušení.</p>
+            <h3>Kdy se broušení vyplatí?</h3>
+            <ul>
+                <li>Tloušťka dřeva nad nošením je aspoň 4–5 mm</li>
+                <li>Podlaha je bez většího prohnití nebo plísně</li>
+                <li>Desky jsou pevně přikotveny, neskřípou</li>
+                <li>Povrch je jen poškrábaný nebo zmatněný</li>
+            </ul>
+            <h3>Kdy raději vyměnit?</h3>
+            <ul>
+                <li>Masivní desky jsou zbývají méně než 3 mm nad nošením</li>
+                <li>Přítomnost plísně nebo houby – biologická degradace</li>
+                <li>Velké trhliny nebo zdeformované desky</li>
+                <li>Skřípání, které je způsobeno pohybem celé podlahy</li>
+            </ul>
+            <p>Nerozhodujte se sami – zavolejte nás na prohlídku. Zhodnotíme podlahu a upřímně poradíme, zda renovovat nebo vyměnit.</p>`
+        },
+        {
+            id: 15, cat: 'udrzba', catLabel: 'Údržba', catClass: 'cat-udrzba',
+            title: 'Jak chránit podlahu pod nábytkem a spotřebiči?',
+            excerpt: 'Lednička, pohovka, stoličky – každý z těchto předmětů může zanechat trvalý otisk. Tady jsou jednoduché preventivní kroky.',
+            readTime: '2 min',
+            content: `<p>Ochrana podlahy pod nábytkem je jednoduchá a levná – a přesto ji mnoho lidí podceňuje.</p>
+            <h3>Nožky nábytku</h3>
+            <p>Na každou nožku nalepte nebo nasaďte <strong>filcové nebo plstěné podložky</strong>. Nevhodné jsou gumové podložky na vinyl (reagují chemicky). Podložky pravidelně kontrolujte a měňte.</p>
+            <h3>Těžké spotřebiče</h3>
+            <p>Pod ledničku, myčku nebo pračku vložte tvrdé podložky o průměru min. 8 cm. Při přesunu spotřebič klouzejte po ochranné podložce, nikdy nešoupejte přímo po podlaze.</p>
+            <h3>Koberečky a předložky</h3>
+            <p>Koberec na vinylu: NE gumová záda (chemická reakce). Používejte textilní nebo síťované protiskluzové podložky.</p>
+            <h3>Kolečkové kancelářské židle</h3>
+            <p>Standardní tvrdá kolečka ničí každou podlahu. Pořiďte měkká gumová kolečka (označena jako "soft" nebo "for hardfloor") nebo podlahovou podložku pod celou plochu pojezdu.</p>`
+        },
+        // === DESIGN ===
+        {
+            id: 16, cat: 'design', catLabel: 'Design & trendy', catClass: 'cat-design',
+            title: 'Trendy podlah 2025: Co je in a co out?',
+            excerpt: 'Svět interiérového designu se mění rychle. Podívejte se, jaké podlahy frčí v roce 2025 a které materiály naopak ztrácejí popularitu.',
+            readTime: '4 min',
+            content: `<p>Každý rok přináší nové trendy i skonání starých. Přinášíme přehled aktuálních trendů podlah pro rok 2025.</p>
+            <h3>Co je IN:</h3>
+            <ul>
+                <li><strong>Velkoformátové desky</strong> – parkety 220 × 2200 mm i více, vinyl 200 × 1500 mm. Méně spár, vzdušnější pocit.</li>
+                <li><strong>Přírodní barevné tóny</strong> – béžová, teplá šedá, slonová kost. Méně bílé, více teplých zemitých odstínů.</li>
+                <li><strong>Matné povrchy</strong> – lakovaný parket s matným finišem, matný vinyl. Lesk ustupuje.</li>
+                <li><strong>Epoxidové stěrky v obytných prostorách</strong> – minimalistická estetika, oblíbené v loftech a moderních bytech.</li>
+                <li><strong>Rybina (Herringbone/Chevron)</strong> – klasický vzor parket zažívá renesanci.</li>
+            </ul>
+            <h3>Co je OUT:</h3>
+            <ul>
+                <li>Tmavý wenge efekt (přesycen trhem)</li>
+                <li>Lesklé laminátové podlahy</li>
+                <li>Koberec v obývacím pokoji</li>
+                <li>Úzká prkna (pod 120 mm šíře)</li>
+            </ul>`
+        },
+        {
+            id: 17, cat: 'design', catLabel: 'Design & trendy', catClass: 'cat-design',
+            title: 'Jak sladit podlahu s nábytkem a stěnami?',
+            excerpt: 'Špatně sladěná podlaha ruinuje jinak krásný interiér. Přinášíme základní pravidla, která vám pomohou vybrat správnou kombinaci barev a materiálů.',
+            readTime: '5 min',
+            content: `<p>Podlaha tvoří základ každého interiéru. Její volba ovlivňuje vnímání celého prostoru – světlost, prostorovost i atmosféru.</p>
+            <h3>Světlá podlaha</h3>
+            <p>Vizuálně zvětšuje prostor. Hodí se do menších bytů, severně orientovaných místností. Kombinuje se s tmavým nábytkem (kontrast) nebo světlým (tónování).</p>
+            <h3>Tmavá podlaha</h3>
+            <p>Přidává dramatičnost a luxus. Hodí se do velkých, světlých prostor. Vyžaduje více čištění – vidět je každý prach.</p>
+            <h3>Pravidlo 60-30-10</h3>
+            <p>60 % dominantní barva (stěny), 30 % sekundární (nábytek), 10 % akcent (doplňky). Podlaha obvykle patří do 60 % – neutrální základ.</p>
+            <h3>Teplá vs. studená podlaha</h3>
+            <p>Teplé tóny (béžová, hnědá, zlatá) – útulná, skandinávská atmosféra. Studené tóny (šedá, bílá, modrošedá) – moderní, minimalistický look. Nemíchejte – teplá podlaha + studené stěny vypadá rušivě.</p>
+            <h3>Schody a podlaha</h3>
+            <p>Zlaté pravidlo: schody by měly být ze stejného nebo velmi podobného materiálu jako podlaha. Jiný materiál schody vizuálně oddělí od zbytku interiéru.</p>`
+        },
+        {
+            id: 18, cat: 'design', catLabel: 'Design & trendy', catClass: 'cat-design',
+            title: 'Rybinový vzor: proč Herringbone nikdy nevyjde z módy?',
+            excerpt: 'Rybina je způsob pokládky parket nebo vinylu, který se používá stovky let. Proč je stále tak populární a jak ho použít moderně?',
+            readTime: '3 min',
+            content: `<p>Herringbone – česky rybina nebo stromečkový vzor – je způsob pokládky, kdy jsou prkna seřazena pod úhlem 45° nebo 90° do charakteristického vzoru připomínajícího rybí kosti.</p>
+            <h3>Historie</h3>
+            <p>Vzor pochází ze starého Říma (Via Appia, cca 312 př.n.l.). Ve Versailles bylo rybinové parkety položeno ve 14. století. Od té doby je synonymem elegance.</p>
+            <h3>Moderní použití</h3>
+            <ul>
+                <li>Vinyl v rybině – moderní a dostupná varianta</li>
+                <li>Kombinace s matným povrchem – současný look</li>
+                <li>V menší místnosti vizuálně prodlužuje prostor</li>
+                <li>Herringbone vs. Chevron – rozdíl je v úhlu zakončení prken</li>
+            </ul>
+            <h3>Nevýhody</h3>
+            <p>Pokládka rybiny je časově náročnější a generuje více odpadu (přiřezávání). Cena montáže je o 20–40 % vyšší než standardní pokládka.</p>`
+        },
+        // === CENA ===
+        {
+            id: 19, cat: 'cena', catLabel: 'Ceny & kalkulace', catClass: 'cat-cena',
+            title: 'Kolik stojí nová podlaha v Praze? Reálné ceny 2025',
+            excerpt: 'Ceny podlah se velmi liší podle materiálu, kvality a firmy. Přinášíme reálné orientační ceny za m² a tipy, jak správně porovnat nabídky.',
+            readTime: '4 min',
+            content: `<p>Ceny za pokládku podlah se v Praze pohybují v širokém rozsahu. Zde jsou reálné orientační hodnoty pro rok 2025.</p>
+            <h3>Montáž (práce bez materiálu):</h3>
+            <ul>
+                <li>Vinyl plovoucí (SPC/WPC): 150–220 Kč/m²</li>
+                <li>Vinyl lepený (LVT): 220–300 Kč/m²</li>
+                <li>Laminát: 130–180 Kč/m²</li>
+                <li>Třívrstvé parkety: 280–420 Kč/m²</li>
+                <li>Masivní parkety: 380–600 Kč/m²</li>
+                <li>Epoxidová stěrka (garáž): 350–600 Kč/m²</li>
+                <li>Schody vinyl (za stupeň): 700–1200 Kč/stupeň</li>
+            </ul>
+            <h3>Proč se ceny liší?</h3>
+            <ul>
+                <li>Stav podkladu (nutnost nivelace zvyšuje cenu)</li>
+                <li>Složitost místnosti (výklenky, rohy, sloupky)</li>
+                <li>Způsob pokládky (rybina + 20–40 %)</li>
+                <li>Odvoz starého materiálu</li>
+            </ul>
+            <h3>Tip</h3>
+            <p>Vždy žádejte itemizovanou nabídku – materiál zvlášť od práce. Umožní vám porovnat, zda je cena materiálu odpovídající tržní hodnotě.</p>`
+        },
+        {
+            id: 20, cat: 'cena', catLabel: 'Ceny & kalkulace', catClass: 'cat-cena',
+            title: 'Jak ušetřit při rekonstrukci podlah bez kompromisů v kvalitě?',
+            excerpt: 'Rekonstrukce podlahy je investice. Přinášíme tipy, kde lze rozumně ušetřit a kde určitě nešidit – aby podlaha vydržela desítky let.',
+            readTime: '4 min',
+            content: `<p>Při rekonstrukci podlah platí jednoduché pravidlo: ušetřit na materiálu se vyplatí méně než ušetřit jinde. Ale kde přesně?</p>
+            <h3>Kde lze ušetřit:</h3>
+            <ul>
+                <li><strong>Výběr materiálu</strong> – vinyl místo parket při zachování srovnatelné estetiky</li>
+                <li><strong>Jednodušší pokládka</strong> – plovoucí místo lepeného systému (nižší cena práce)</li>
+                <li><strong>Termín práce</strong> – mimo sezónu (leden–březen) jsou ceny i dostupnost lepší</li>
+                <li><strong>Materiál ze skladu</strong> – akční položky ze skladu výrobce za výhodnou cenu</li>
+            </ul>
+            <h3>Kde nikdy nešidit:</h3>
+            <ul>
+                <li><strong>Příprava podkladu</strong> – ušetření na nivelaci = zvednutá podlaha za rok</li>
+                <li><strong>Wear layer vinylu</strong> – minimum 0,3 mm pro bytové použití, 0,5 mm pro komerční</li>
+                <li><strong>Lepidlo a spojovací materiál</strong> – levné lepidlo se odlupuje</li>
+                <li><strong>Podložka</strong> – kvalitní podložka prodlužuje životnost a tlumí hluk</li>
+            </ul>`
+        },
+        {
+            id: 21, cat: 'cena', catLabel: 'Ceny & kalkulace', catClass: 'cat-cena',
+            title: 'Kalkulace podlahy: jak spočítat, kolik materiálu koupit?',
+            excerpt: 'Špatně spočítaný materiál = doobjednávání z jiné šarže nebo vyhozené peníze za přebytky. Naučte se správně kalkulovat.',
+            readTime: '3 min',
+            content: `<p>Správná kalkulace materiálu vám ušetří peníze a stres. Přinášíme jednoduchý postup.</p>
+            <h3>Základní vzorec</h3>
+            <p>Délka × Šířka = plocha místnosti. Sečtěte plochy všech místností.</p>
+            <h3>Korekce odpadů</h3>
+            <ul>
+                <li><strong>Rovná pokládka:</strong> +8–10 % na odpad</li>
+                <li><strong>Diagonální pokládka:</strong> +15 % na odpad</li>
+                <li><strong>Rybina (Herringbone):</strong> +20–25 % na odpad</li>
+                <li><strong>Nepravidelný tvar místnosti:</strong> +5 % navíc</li>
+            </ul>
+            <h3>Praktický příklad</h3>
+            <p>Obývák 4,5 × 6 m = 27 m². S 10% rezervou = 29,7 m² → koupit 30 m². Chodba 1,2 × 8 m = 9,6 m² + 10 % = 10,6 m².</p>
+            <h3>Důležité upozornění</h3>
+            <p>Vždy nakupujte celé množství z jedné šarže (LOT číslo). Výrobní šarže mohou mít mírné barevné odchylky, které jsou viditelné na podlaze.</p>
+            <p>Na našem webu máme kalkulačku – nebo nás zavolejte a poradíme přímo.</p>`
+        },
+        // === OBECNÉ ===
+        {
+            id: 22, cat: 'obecne', catLabel: 'Obecné', catClass: 'cat-obecne',
+            title: '7 otázek, které byste měli položit podlaháři před podpisem smlouvy',
+            excerpt: 'Jak poznat, že vybíráte správnou firmu? Tyto otázky vám odhalí, zda má firma odpovídající zkušenosti a zda je nabídka transparentní.',
+            readTime: '4 min',
+            content: `<p>Výběr správné podlahářské firmy je klíčový – podlaha je investice na desítky let. Tady jsou otázky, které rozlišují profesionály od amatérů.</p>
+            <ol style="margin-left:20px; display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+                <li><strong>Jak probíhá příprava podkladu?</strong> – Profesionál vždy přípravě věnuje pozornost. Pokud řekne "to necháme být", odjděte.</li>
+                <li><strong>Jaký lepidlo/materiál používáte a proč?</strong> – Měl by vědět přesně co a proč. Levné materiály = problémy.</li>
+                <li><strong>Jak řešíte dilataci?</strong> – Správná expanzní spára zabrání deformaci podlahy.</li>
+                <li><strong>Kde mohu vidět vaše realizace?</strong> – Reference nebo galerie by měla existovat.</li>
+                <li><strong>Jaká je záruka a co zahrnuje?</strong> – Zákonná záruka 24 měsíců, profesionál nabídne víc.</li>
+                <li><strong>Kdo konkrétně bude dělat práci?</strong> – Subdodavatelé mohou mít nižší kvalitu.</li>
+                <li><strong>Mám cenu podrobně rozepsanou (materiál + práce)?</strong> – Netransparentní nabídka = potenciální problémy.</li>
+            </ol>`
+        },
+        {
+            id: 23, cat: 'obecne', catLabel: 'Obecné', catClass: 'cat-obecne',
+            title: 'Podlahové vytápění: s jakou podlahou funguje nejlépe?',
+            excerpt: 'Podlahové vytápění je skvělé – ale ne každá podlaha s ním funguje dobře. Přinášíme přehled kompatibilních materiálů a na co si dát pozor.',
+            readTime: '4 min',
+            content: `<p>Podlahové vytápění (UFH – Underfloor Heating) je stále populárnější v novostavbách i rekonstrukcích. Ale ne každý materiál je s ním kompatibilní.</p>
+            <h3>Kompatibilita materiálů:</h3>
+            <ul>
+                <li>✅ <strong>Vinyl SPC</strong> – velmi dobré. Označen "vhodný pro podlahové vytápění". Max. teplota povrchu 27 °C.</li>
+                <li>✅ <strong>Třívrstvé parkety</strong> – vhodné, ale pozor na druhy dřeva (dub, jasan OK; exotika opatrně).</li>
+                <li>⚠️ <strong>Masivní parkety</strong> – lze, ale jen speciální typy. Vyžaduje odbornou pokládku.</li>
+                <li>⚠️ <strong>Laminát</strong> – pouze certifikovaný pro UFH. Tepelný odpor R ≤ 0,15 m²K/W.</li>
+                <li>❌ <strong>WPC vinyl</strong> – horší tepelná vodivost, energeticky méně efektivní.</li>
+                <li>❌ <strong>Tlusté plovoucí systémy</strong> – tepelný izolant brání průniku tepla.</li>
+            </ul>
+            <h3>Důležité pravidlo</h3>
+            <p>Před pokládkou vždy topení zapněte a nastavte na provozní teplotu alespoň 7 dní. Pak vypněte, nechte vychladnout a teprve pak pokládejte. Prudké teplotní změny podlahu deformují.</p>`
+        },
+        {
+            id: 24, cat: 'obecne', catLabel: 'Obecné', catClass: 'cat-obecne',
+            title: 'Jak se liší ceny podlahářů v Praze? Průzkum trhu',
+            excerpt: 'Na trhu jsou firmy od 150 do 700 Kč/m² práce. Jak poznat, kde je cena adekvátní a kde vás táhnou za nos? Přinášíme realitu trhu.',
+            readTime: '3 min',
+            content: `<p>Pražský trh podlahářů je rozmanitý. Ceny za práci (bez materiálu) se liší i dvojnásobně. Co za tím stojí?</p>
+            <h3>Proč jsou tak velké rozdíly?</h3>
+            <ul>
+                <li><strong>Zkušenosti a specializace</strong> – zkušený podlahář pracuje rychleji a přesněji</li>
+                <li><strong>Kvalita nářadí</strong> – profesionální stroje = lepší výsledek</li>
+                <li><strong>Zázemí firmy</strong> – pojištění, záruky, sklady materiálu</li>
+                <li><strong>Načerno vs. legálně</strong> – levnější cena bez faktury = žádná záruka</li>
+            </ul>
+            <h3>Červené vlajky při výběru</h3>
+            <ul>
+                <li>Výrazně nejnižší cena na trhu (proč by byl levnější než ostatní?)</li>
+                <li>Chce platbu v hotovosti předem</li>
+                <li>Nemá reference nebo odmítá ukázat realizace</li>
+                <li>Nabídka bez specifikace materiálů</li>
+                <li>Není ochoten přijít na osobní konzultaci</li>
+            </ul>
+            <p>V RuzaFloors pracujeme transparentně – vždy itemizovaná nabídka, smlouva a záruční list.</p>`
+        },
+        {
+            id: 25, cat: 'vinyl', catLabel: 'Vinyl', catClass: 'cat-vinyl',
+            title: 'Vinyl vs. dlažba: Co se hodí do koupelny?',
+            excerpt: 'Koupelna patří k nejnáročnějším místnostem z hlediska podlahy. Dlažba vs. vinyl – srovnáváme na základě vlhkosti, bezpečnosti a komfortu.',
+            readTime: '3 min',
+            content: `<p>Koupelna je místnost, kde se snoubí vlhkost, teplota a bezpečnost. Přinášíme objektivní srovnání vinylu a dlažby.</p>
+            <h3>Dlažba</h3>
+            <ul>
+                <li>✅ Extrémně vodotěsná (při správném spárování)</li>
+                <li>✅ Trvanlivá – desítky let</li>
+                <li>✅ Obrovský výběr designů</li>
+                <li>❌ Studená na dotyk</li>
+                <li>❌ Tvrdá – nebezpečná při pádu</li>
+                <li>❌ Spáry – hnijí, obtížné čištění</li>
+                <li>❌ Hlučná</li>
+            </ul>
+            <h3>Vinyl (lepený LVT)</h3>
+            <ul>
+                <li>✅ Vodotěsný povrch</li>
+                <li>✅ Teplý a měkký na dotyk</li>
+                <li>✅ Protiskluzový povrch</li>
+                <li>✅ Bezespárový = hygienický</li>
+                <li>✅ Snadná montáž i demontáž</li>
+                <li>❌ Citlivý na bodové tlaky (nožky nábytku)</li>
+                <li>❌ Méně odolný vůči chemikáliím</li>
+            </ul>
+            <p>Pro koupelnu s podlahovým vytápěním vinyl SPC výrazně doporučujeme – je teplejší a bezpečnější.</p>`
+        },
+        {
+            id: 26, cat: 'drevo', catLabel: 'Dřevo & parkety', catClass: 'cat-drevo',
+            title: 'Dřevěná podlaha a podlahové vytápění: na co si dát pozor?',
+            excerpt: 'Podlahové vytápění pod dřevem je skvělé, ale vyžaduje opatrnost. Špatný postup může deformovat celou podlahu.',
+            readTime: '3 min',
+            content: `<p>Kombinace dřevěné podlahy a podlahového vytápění je možná – ale vyžaduje dodržení přesných pravidel.</p>
+            <h3>Pravidlo vlhkosti</h3>
+            <p>Dřevo je hygroskopický materiál – reaguje na vlhkost vzduchu. Při vytápění klesá relativní vlhkost v místnosti, dřevo se smršťuje a mohou vznikat mezery mezi prkny. Ideální vlhkost vzduchu pro dřevěné podlahy je 45–60 %.</p>
+            <h3>Maximální teplota</h3>
+            <p>Povrch podlahy nesmí překročit <strong>27 °C</strong>. Vyšší teplota poškozuje povrchovou úpravu a způsobuje deformace.</p>
+            <h3>Postup při první sezoně</h3>
+            <ul>
+                <li>Zahajte vytápění pomalu – 1–2 °C denně</li>
+                <li>V létě teplotu pomalu snižujte</li>
+                <li>Prudké teplotní výkyvy způsobují praskání a deformace</li>
+            </ul>
+            <h3>Vhodné druhy dřeva pro UFH</h3>
+            <p>Dub, jasan, buk – stabilní druhy. Méně vhodné jsou exotická dřeva (teak, merbau) – reagují více.</p>`
+        },
+        {
+            id: 27, cat: 'design', catLabel: 'Design & trendy', catClass: 'cat-design',
+            title: 'Jak správně kombinovat podlahu v otevřeném plánu?',
+            excerpt: 'Otevřené dispozice (obývák + kuchyň + jídelna) jsou dnes standardem. Jak navrhnout podlahu, aby propojovala prostor a nevypadala roztříštěně?',
+            readTime: '4 min',
+            content: `<p>Otevřený plán je nádhera, ale pro podlahy výzva. Přinášíme strategii, jak ho zvládnout elegantně.</p>
+            <h3>Jedna podlaha přes celý prostor</h3>
+            <p>Nejjednodušší a vizuálně nejsilnější řešení. Jeden materiál, jeden dekor = maximum sjednocenosti. Platí pro vinyl i parkety.</p>
+            <h3>Kontrast materiálů (s přechodem)</h3>
+            <p>Obývák v dřevu, kuchyň v dlažbě nebo vinylu – ale vždy s čistým přechodem (lišta nebo spára v rovné linii). Funguje, když jsou materiály tonálně blízké.</p>
+            <h3>Zónování kobercem</h3>
+            <p>Jedna podlaha, ale koberec v oblasti sezení odděluje obývák od jídelny. Psychologicky oddělí funkce, ale podlaha zůstane jednotná.</p>
+            <h3>Nepouštějte se do:</h3>
+            <ul>
+                <li>Tří různých podlah v jednom otevřeném prostoru</li>
+                <li>Přechodové lišty uprostřed prostoru (jen u dveří nebo stěn)</li>
+                <li>Kontrast studených a teplých tónů v jednom poli</li>
+            </ul>`
+        },
+        {
+            id: 28, cat: 'udrzba', catLabel: 'Údržba', catClass: 'cat-udrzba',
+            title: 'Jak se zbavit škrábanců na dřevěné podlaze?',
+            excerpt: 'Škrábance na dřevěné podlaze jsou nevyhnutelné. Ale existuje způsob, jak je opravit bez broušení celé plochy – záleží na hloubce a povrchové úpravě.',
+            readTime: '3 min',
+            content: `<p>Škrábance jsou realitou každé dřevěné podlahy. Ale ne každý škrábanec vyžaduje kompletní broušení.</p>
+            <h3>Povrchový škrábanec (jen lak)</h3>
+            <p>Použijte <strong>opravný voskový tužkový kryt</strong> ve barvě podlahy. Lehce vmasírujte do škrábanců, přebytky otřete. Viditelnost se výrazně sníží.</p>
+            <h3>Hlubší škrábanec (do dřeva)</h3>
+            <p>Nejprve vyčistěte a nechte vyschnout. Použijte <strong>dřevěný tmel</strong> (barva dle druhu dřeva). Nechte zaschnout, obruste jemným smirkem, přelakujte nebo přeolujte.</p>
+            <h3>Rozsáhlé poškrábání</h3>
+            <p>Pokud je poškrábána velká plocha, je nutné dílčí nebo plošné přebroušení. U olejovaných podlah lze opravit lokálně. U lakovaných obvykle musíte přebrousit celou místnost kvůli rovnoměrnému lesku.</p>
+            <h3>Tip</h3>
+            <p>Vlhkost může škrábance mírně uzavřít – navlhčete oblast mokrým hadříkem a nechte schnout. Dřevní vlákna nabobtní a škrábanec se vizuálně zmenší.</p>`
+        },
+        {
+            id: 29, cat: 'epoxid', catLabel: 'Epoxid & garáže', catClass: 'cat-epoxid',
+            title: 'Jak připravit betonový podklad pro epoxidovou stěrku?',
+            excerpt: 'Klíčem k trvalé epoxidové podlaze je správná příprava betonu. Špatný podklad = odlupující se epoxid za rok. Přinášíme správný postup.',
+            readTime: '4 min',
+            content: `<p>Epoxidová stěrka je tak silná, jak silný je podklad. Profesionální příprava betonu je nejdůležitější fáze celé zakázky.</p>
+            <h3>Krok 1: Vyhodnocení betonu</h3>
+            <ul>
+                <li>Stáří betonu min. 28 dní (musí být vyzrálý)</li>
+                <li>Vlhkost max. 4 % (měřeno CM přístrojem)</li>
+                <li>Pevnost min. C20/25</li>
+                <li>Trhliny? Oddělená místa? Mastnota?</li>
+            </ul>
+            <h3>Krok 2: Mechanické broušení</h3>
+            <p>Diamantové broušení nebo kuličkování povrchu. Odstraní slabý cementový laitanec a otevře póry pro lepší přilnavost epoxidu. Toto je nejdůležitější krok!</p>
+            <h3>Krok 3: Oprava trhlin a děr</h3>
+            <p>Trhliny se rozfrézují (V-drážka) a vyplní epoxidovým tmelem. Díry se opraví rychlovaznou maltou.</p>
+            <h3>Krok 4: Penetrace</h3>
+            <p>Epoxidový primer (penetrační vrstva) se nanese na čistý, suchý beton. Sytí póry a vytváří adhezní most pro finální epoxidovou vrstvu.</p>
+            <h3>Krok 5: Aplikace epoxidu</h3>
+            <p>Finální vrstva nebo vrstvy epoxidu. Obvykle 2–3 vrstvy s mezidobou vytvrzení 12–24 hodin. Plná únosnost po 7 dnech.</p>`
+        },
+        {
+            id: 30, cat: 'cena', catLabel: 'Ceny & kalkulace', catClass: 'cat-cena',
+            title: 'Kdy se vyplatí rekonstrukce podlahy vs. výměna celého bytu?',
+            excerpt: 'Nová podlaha může výrazně zvýšit hodnotu nemovitosti. Přinášíme analýzu návratnosti investice do nové podlahy z pohledu prodeje nebo pronájmu.',
+            readTime: '5 min',
+            content: `<p>Investice do podlahy je jednou z nejlépe návratných investic do nemovitosti. Přinášíme čísla.</p>
+            <h3>Vliv podlahy na hodnotu bytu</h3>
+            <p>Podle průzkumů realitního trhu v Praze může <strong>nová podlaha zvýšit prodejní cenu bytu o 3–8 %</strong>. U bytu za 8 mil. Kč to znamená 240 000–640 000 Kč.</p>
+            <h3>Kolik stojí rekonstrukce podlahy?</h3>
+            <p>Průměrný byt 3+kk (70 m²): materiál + práce cca 70 000–120 000 Kč (záleží na materiálu). Při zvýšení hodnoty o 5 % = 400 000 Kč zisk. Návratnost? 3-4×.</p>
+            <h3>Vliv na pronájem</h3>
+            <p>Byt s novou podlahou lze pronajímat o 5–15 % dráže. Nájemníci hodnotí podlahu jako jeden z klíčových faktorů při výběru.</p>
+            <h3>Kdy se rekonstrukce nevyplatí?</h3>
+            <ul>
+                <li>Pokud plánujete prodat za méně než rok (malý čas na návratnost)</li>
+                <li>Pokud je byt v lokalitě s nízkým zájmem bez ohledu na stav</li>
+                <li>Pokud stávající podlaha je relativně nová a jen trochu opotřebená</li>
+            </ul>`
+        },
+    ];
+
+    /* ═══════════════════════════════════════════
+       LOGIKA APLIKACE
+       ═══════════════════════════════════════════ */
+    const EPOCH = new Date('2025-01-01');
+    const today = new Date();
+    const dayIndex = Math.floor((today - EPOCH) / 86400000);
+    const todayTipIndex = ((dayIndex % TIPS.length) + TIPS.length) % TIPS.length;
+
+    let currentCat = 'vse';
+    let visibleCount = 9;
+    let filteredTips = [];
+
+    function formatDate(offset = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() - offset);
+        return d.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    /* --- Tip dne --- */
+    function renderTipDne() {
+        const tip = TIPS[todayTipIndex];
+        const wrap = document.getElementById('tip-dne-wrap');
+        const nextTip = TIPS[(todayTipIndex + 1) % TIPS.length];
+
+        wrap.innerHTML = `
+            <div class="tip-dne-card">
+                <div class="tip-dne-left">
+                    <div class="tip-dne-badge">📌 Tip dne</div>
+                    <div class="tip-dne-date">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        ${formatDate(0)}
+                    </div>
+                    <h2>${tip.title}</h2>
+                    <p>${tip.excerpt}</p>
+                    <div class="tip-dne-meta">
+                        <span class="tip-dne-cat-tag ${tip.catClass}">${tip.catLabel}</span>
+                        <span>⏱ ${tip.readTime} čtení</span>
+                    </div>
+                    <br>
+                    <button class="tip-cta" onclick="openModal(${tip.id})">
+                        Přečíst celý článek →
+                    </button>
+                </div>
+                <div class="tip-dne-right">
+                    <div class="tip-dne-right-title">💡 Věděli jste, že...</div>
+                    <div class="tip-dne-fact">${getFactForTip(tip)}</div>
+                    <a href="tel:+420776830821" class="tip-cta">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        Zavolat +420 776 830 821
+                    </a>
+                </div>
+            </div>`;
+    }
+
+    function getFactForTip(tip) {
+        const facts = {
+            vinyl:   'Moderní vinyl vydrží <strong>15–25 let</strong> při správné údržbě. Je vodotěsný, teplý na dotyk a levnější než parkety.',
+            drevo:   'Dubová podlaha se s věkem <strong>zlepšuje</strong> – patinuje do zlatohnědé barvy a získává charakter. Správně ošetřená vydrží 100 let.',
+            schody:  'Vinylové schody na míru lze vyrobit pro <strong>každé schodiště</strong> – rovné, zahnuté i spirálové. Bez lišt a bez spár.',
+            epoxid:  'Epoxidová podlaha v garáži <strong>odolá ropným produktům, chemikáliím</strong> i nárazům a je 10× jednodušší na čištění než holý beton.',
+            udrzba:  'Správně udržovaná dřevěná podlaha <strong>nepotřebuje broušení</strong> 10–15 let. Klíč je pravidelné olejování 1× ročně.',
+            design:  'Světlá podlaha vizuálně <strong>zvětší místnost</strong> až o 20 %. Velkoformátové desky dávají pocit prostoru bez nutnosti bourání zdí.',
+            cena:    'Nová podlaha zvýší <strong>hodnotu vaší nemovitosti</strong> průměrně o 4–8 %. Investice se vrátí při prodeji nebo pronájmu.',
+            obecne:  '<strong>RuzaFloors</strong> přijíždí na bezplatné zaměření v Praze a okolí. Kalkulace zdarma, bez závazků, do 24 hodin.',
+        };
+        return facts[tip.cat] || facts.obecne;
+    }
+
+    /* --- GRID --- */
+    function getFilteredTips() {
+        let pool = TIPS.filter(t => t.id !== TIPS[todayTipIndex].id);
+        if (currentCat !== 'vse') pool = pool.filter(t => t.cat === currentCat);
+        return pool;
+    }
+
+    function renderGrid() {
+        filteredTips = getFilteredTips();
+        const grid = document.getElementById('blog-grid');
+        grid.innerHTML = '';
+
+        const toShow = filteredTips.slice(0, visibleCount);
+        if (toShow.length === 0) {
+            grid.innerHTML = '<p style="color:var(--st); grid-column:1/-1; text-align:center; padding:40px 0;">V této kategorii zatím žádné články nejsou. Zkuste jinou kategorii.</p>';
+        }
+
+        toShow.forEach((tip, idx) => {
+            const age = (idx + 1) % 7;
+            const dateLabel = age === 0 ? 'Dnes' : age === 1 ? 'Včera' : `Před ${age} dny`;
+            const card = document.createElement('div');
+            card.className = 'blog-card';
+            card.style.animationDelay = (idx * 0.06) + 's';
+            card.onclick = () => openModal(tip.id);
+            card.innerHTML = `
+                <div class="blog-card-top">
+                    <span class="blog-card-cat ${tip.catClass}">${tip.catLabel}</span>
+                    <span class="blog-card-date">${formatDate(age)}</span>
+                </div>
+                <div class="blog-card-body">
+                    <div class="blog-card-title">${tip.title}</div>
+                    <div class="blog-card-excerpt">${tip.excerpt}</div>
+                    <div class="blog-card-footer">
+                        <span>⏱ ${tip.readTime}</span>
+                        <span class="blog-card-read">Číst</span>
+                    </div>
+                </div>`;
+            grid.appendChild(card);
+        });
+
+        const btn = document.getElementById('load-more-btn');
+        btn.classList.toggle('hidden', visibleCount >= filteredTips.length);
+    }
+
+    function filterCat(el, cat) {
+        currentCat = cat;
+        visibleCount = 9;
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('grid-title').textContent = cat === 'vse' ? 'Poslední tipy' : el.textContent;
+        renderGrid();
+    }
+
+    function loadMore() {
+        visibleCount += 6;
+        renderGrid();
+    }
+
+    /* --- MODAL --- */
+    function openModal(id) {
+        const tip = TIPS.find(t => t.id === id);
+        if (!tip) return;
+        const content = document.getElementById('blog-modal-content');
+        content.innerHTML = `
+            <span class="blog-modal-cat-badge ${tip.catClass}">${tip.catLabel}</span>
+            <h2>${tip.title}</h2>
+            <div class="blog-modal-meta">
+                <span>📅 ${formatDate(0)}</span>
+                <span>⏱ ${tip.readTime} čtení</span>
+                <span>✍️ RuzaFloors tým</span>
+            </div>
+            <div class="blog-modal-body">${tip.content}</div>
+            <div class="blog-modal-cta">
+                <a href="tel:+420776830821" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Zavolat zdarma
+                </a>
+                <a href="mailto:info@ruzafloors.cz" class="btn-secondary">Napsat e-mail</a>
+            </div>`;
+        const overlay = document.getElementById('blog-modal-overlay');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeBlogModal(e) {
+        if (e && e.target !== document.getElementById('blog-modal-overlay') && !e.target.closest('.blog-modal-close')) return;
+        document.getElementById('blog-modal-overlay').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function subscribeNL() {
+        const emailEl = document.getElementById('nl-email');
+        const email = emailEl.value.trim();
+        if (!email || !email.includes('@')) {
+            emailEl.style.borderColor = '#B83A3A';
+            return;
+        }
+        emailEl.style.borderColor = '';
+        emailEl.value = '';
+        const btn = event.target;
+        btn.textContent = '✓ Přihlášeno!';
+        btn.style.background = '#2a7a43';
+        setTimeout(() => { btn.textContent = 'Odebírat tipy'; btn.style.background = ''; }, 3000);
+    }
+
+    function toggleNav() {
+        document.getElementById('hbg').classList.toggle('open');
+        document.getElementById('nl').classList.toggle('open');
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeBlogModal({ target: document.getElementById('blog-modal-overlay') });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderTipDne();
+        renderGrid();
+    });
+    </script><div class="cc" id="cc" role="dialog" aria-labelledby="cc-title" aria-describedby="cc-text" hidden><div class="cc__box"><p class="cc__title" id="cc-title">Cookies na tomto webu</p><p class="cc__text" id="cc-text">Nezbytné cookies potřebujeme, aby web fungoval. Se svolením použijeme i analytické cookies, abychom věděli, co na webu funguje, a marketingové pro měření reklamy. <a href="/cookies.html">Více o cookies</a></p><div class="cc__prefs" id="cc-prefs" hidden><label class="cc__opt"><input type="checkbox" checked disabled><span><strong>Nezbytné</strong> – chod webu, nelze vypnout</span></label><label class="cc__opt"><input type="checkbox" id="cc-analytics"><span><strong>Analytické</strong> – anonymní statistiky návštěvnosti</span></label><label class="cc__opt"><input type="checkbox" id="cc-marketing"><span><strong>Marketingové</strong> – měření a cílení reklamy</span></label></div><div class="cc__btns"><button type="button" class="btn btn--primary" data-cc="all">Přijmout vše</button><button type="button" class="btn btn--ghost" data-cc="none">Odmítnout</button><button type="button" class="cc__link" data-cc="prefs" aria-expanded="false" aria-controls="cc-prefs">Nastavení</button><button type="button" class="btn btn--ghost" data-cc="save" hidden>Uložit výběr</button></div></div></div><script>
+  (function () {
+    var KEY = 'rf-consent';
+    var box = document.getElementById('cc');
+    var prefs = document.getElementById('cc-prefs');
+    var an = document.getElementById('cc-analytics');
+    var mk = document.getElementById('cc-marketing');
+    var saveBtn = box.querySelector('[data-cc="save"]');
+    var prefsBtn = box.querySelector('[data-cc="prefs"]');
+
+    function read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+
+    function apply(c) {
+      var g = function (v) { return v ? 'granted' : 'denied'; };
+      window.gtag('consent', 'update', {
+        analytics_storage: g(c.analytics),
+        ad_storage: g(c.marketing),
+        ad_user_data: g(c.marketing),
+        ad_personalization: g(c.marketing),
+      });
+      window.dataLayer.push({ event: 'consent_update', consent_analytics: c.analytics, consent_marketing: c.marketing });
+    }
+
+    function save(c) {
+      c.ts = new Date().toISOString();
+      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+      apply(c);
+      close();
+    }
+
+    function open(withPrefs) {
+      var c = read() || { analytics: false, marketing: false };
+      an.checked = !!c.analytics;
+      mk.checked = !!c.marketing;
+      togglePrefs(!!withPrefs);
+      box.hidden = false;
+      document.body.classList.add('has-cc');
+    }
+    function close() {
+      box.hidden = true;
+      document.body.classList.remove('has-cc');
+    }
+    function togglePrefs(on) {
+      prefs.hidden = !on;
+      saveBtn.hidden = !on;
+      prefsBtn.hidden = on;
+      prefsBtn.setAttribute('aria-expanded', String(on));
+    }
+
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cc]');
+      if (!b) return;
+      var a = b.getAttribute('data-cc');
+      if (a === 'all') save({ analytics: true, marketing: true });
+      if (a === 'none') save({ analytics: false, marketing: false });
+      if (a === 'prefs') togglePrefs(true);
+      if (a === 'save') save({ analytics: an.checked, marketing: mk.checked });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-consent-open]')) { e.preventDefault(); open(true); }
+    });
+
+    if (!read()) open(false);
+  })();
+</script><!-- Měření kontaktů pro GTM: phone_click / email_click / whatsapp_click (spolu s generate_lead z formuláře) --><script>
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href^="https://wa.me/"]');
+      if (!a) return;
+      var where = a.closest('header') ? 'hlavicka' : a.closest('footer') ? 'paticka' : a.closest('.mbar') ? 'mobilni_lista'
+        : (a.closest('section[id]') || {}).id || 'stranka';
+      window.dataLayer.push({
+        event: a.href.indexOf('tel:') === 0 ? 'phone_click' : a.href.indexOf('https://wa.me/') === 0 ? 'whatsapp_click' : 'email_click',
+        link_location: where,
+        page_path: location.pathname,
+      });
+    });
+  </script></body></html>

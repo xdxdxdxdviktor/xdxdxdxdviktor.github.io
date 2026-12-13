@@ -1,0 +1,58 @@
+# RuzaFloors – nastavení pro Apache na Forpsi
+# Nahrává se spolu s obsahem složky dist/ (Astro ji sem zkopíruje z public/).
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ruzafloors.cz -> www.ruzafloors.cz (jedna adresa pro Google)
+  RewriteCond %{HTTP_HOST} ^ruzafloors\.cz$ [NC]
+  RewriteRule ^(.*)$ https://www.ruzafloors.cz/$1 [R=301,L]
+
+  # HTTPS: zapněte až po ověření, že na Forpsi běží certifikát
+  # (odkomentujte dva řádky níže a vyzkoušejte http://www.ruzafloors.cz)
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^(.*)$ https://www.ruzafloors.cz/$1 [R=301,L]
+
+  # /index.html -> / (žádný duplicitní obsah)
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # Porovnávací stránky ze starého webu nesmí být veřejně
+  RewriteRule ^puvodni - [R=404,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/avif "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Soubory v /_astro/ mají v názvu otisk obsahu – můžou se cachovat napořád
+  SetEnvIf Request_URI "^/_astro/" ASTRO_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=ASTRO_ASSET
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+AddType image/avif .avif
+AddType font/woff2 .woff2
