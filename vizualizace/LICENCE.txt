@@ -1,0 +1,8 @@
+model.bin – PP-MobileSeg-Base (ADE20K), PaddlePaddle / PaddleSeg, Apache License 2.0
+  https://github.com/PaddlePaddle/PaddleSeg
+  ONNX export: https://huggingface.co/srom5/pp-mobileseg-base-ade20k-onnx
+  Changes: weights stored as 8-bit, final upsampling removed, repackaged (scripts/model_podlahy.py).
+  Licence text: https://www.apache.org/licenses/LICENSE-2.0
+
+ort.bin – ONNX Runtime Web 1.31.1, Copyright (c) Microsoft Corporation, MIT License
+  https://github.com/microsoft/onnxruntime/blob/main/LICENSE
