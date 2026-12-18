@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nový web RuzaFloors – co je nového a jak to funguje</title>
+<style>
+  @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(fonts/outfit-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(fonts/outfit-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(fonts/outfit-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(fonts/outfit-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: Playfair; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: Playfair; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: Playfair; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/playfair-display-latin-ext-400-italic.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: Playfair; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/playfair-display-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+
+  :root { --ink: #141414; --muted: #5c5c5a; --line: rgba(20, 20, 20, .14); --bg2: #f4f4f2; --red: #c83c3c; --red-d: #a62b2b; --tint: #fbf0f0; --ok: #2f7a4b; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.6 Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  h1, h2 { font-family: Playfair, Georgia, serif; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; margin: 0; }
+  h1 em, h2 em { font-weight: 400; font-style: italic; }
+  h3 { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+  p { margin: 0; }
+  .wrap { width: min(100% - 40px, 960px); margin-inline: auto; }
+  .narrow { max-width: 680px; }
+
+  header.top { padding: 26px 0 0; }
+  header.top img { width: 150px; }
+  .hero { padding: clamp(40px, 7vw, 84px) 0 clamp(36px, 5vw, 56px); }
+  .hero h1 { font-size: clamp(2.4rem, 6.4vw, 4.4rem); }
+  .hero h1 em { display: block; }
+  .hero p { max-width: 36em; margin-top: 20px; color: var(--muted); font-size: 1.15rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 0; border-radius: 3px; background: var(--red); color: #fff; font: 600 1rem Outfit, sans-serif; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--red-d); }
+  .btn--line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(20, 20, 20, .3); }
+  .btn--line:hover { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+  .toc { margin: 0; padding: 22px 0; list-style: none; border-block: 1px solid var(--line); columns: 2 260px; column-gap: 40px; }
+  .toc li { break-inside: avoid; padding: 5px 0; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc b { display: inline-block; width: 2em; color: var(--red); font-weight: 600; }
+
+  .note { margin-top: 22px; padding: 16px 18px; background: var(--bg2); }
+  .note b { font-weight: 600; }
+
+  section.s { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
+  section.s.tint { background: var(--bg2); border-top: 0; }
+  .num { display: block; margin-bottom: 10px; color: var(--red); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; }
+  .s h2 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); }
+  .s .lead { max-width: 38em; margin-top: 14px; color: var(--muted); font-size: 1.1rem; }
+
+  .grid { display: grid; gap: 28px; margin-top: 32px; }
+  @media (min-width: 820px) { .grid--2 { grid-template-columns: 1fr 1fr; } .grid--side { grid-template-columns: 360px 1fr; align-items: start; } .grid--side.rev { grid-template-columns: 1fr 360px; } .grid--side.rev > :first-child { order: 2; } }
+
+  figure { margin: 0; }
+  .shot { overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -22px rgba(0, 0, 0, .35); background: #fff; }
+  .phone { max-width: 360px; margin-inline: auto; border-radius: 26px; border: 8px solid #141414; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .45); background: #141414; }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .vid { position: relative; }
+  .vid::after { content: 'Video'; position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 99px; background: rgba(20, 20, 20, .75); color: #fff; font-size: .8rem; font-weight: 600; }
+
+  .steps { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { position: relative; padding: 0 0 16px 46px; counter-increment: s; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 600; font-size: .95rem; }
+  .steps b, .list b { font-weight: 600; }
+  .list { margin: 16px 0 0; padding: 0 0 0 1.1em; }
+  .list li { padding: 3px 0; }
+  .list li::marker { color: var(--red); }
+
+  .cards { display: grid; gap: 12px; margin-top: 28px; }
+  @media (min-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card { display: block; padding: 18px 18px 20px; border-top: 2px solid var(--ink); background: #fff; text-decoration: none; }
+  .card:hover h3 { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .card p { margin-top: 6px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+
+  .box { margin-top: 26px; padding: 20px 22px; border-left: 4px solid var(--red); background: var(--tint); }
+  .box h3 { margin-bottom: 6px; }
+  .box p + p { margin-top: 8px; }
+
+  /* Otázky */
+  .q { margin-top: 30px; }
+  .q h3 { margin: 34px 0 6px; font-family: Playfair, Georgia, serif; font-size: 1.5rem; font-weight: 700; }
+  .q .hint { color: var(--muted); font-size: 1rem; }
+  .item { display: grid; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .item__t { font-weight: 600; }
+  .item__t small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: .95rem; }
+  .item__a { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pill span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(20, 20, 20, .25); font-size: .98rem; font-weight: 500; }
+  .pill input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .pill input[value='ano']:checked + span { background: var(--ok); }
+  .pill input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+  .item textarea, .item input[type='text'] { width: 100%; min-height: 46px; padding: 10px 12px; border: 1.5px solid rgba(20, 20, 20, .25); border-radius: 3px; font: 400 1rem Outfit, sans-serif; resize: vertical; }
+  .item textarea:focus, .item input[type='text']:focus { outline: none; border-color: var(--ink); }
+  .item [data-fix][hidden] { display: none; }
+  .send { position: sticky; bottom: 0; z-index: 5; margin-top: 30px; padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .send .btns { margin: 0; }
+  .send p { margin-top: 8px; color: var(--muted); font-size: .95rem; }
+  .prog { font-weight: 600; color: var(--ink); }
+
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+  @media (max-width: 600px) { body { font-size: 17px; } .btns .btn { flex: 1 1 100%; } }
+  @media print { .send, .btns, .toc { display: none; } section.s { break-inside: avoid-page; } .vid::after { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top"><img src="img/logo.svg" alt="RuzaFloors" width="174" height="52"></header>
+
+  <div class="hero">
+    <h1>Nový web RuzaFloors <em>co je nového a jak to funguje</em></h1>
+    <p>Tady najdeš všechno, co se na webu změnilo, s obrázky a krátkými videi. Na konci je pár otázek k cenám a údajům. Než web spustíme, potřebuju je od tebe potvrdit, ať tam nic nesedí špatně.</p>
+    <div class="btns">
+      <a class="btn" href="https://xdxdxdxdviktor.github.io/" target="_blank" rel="noopener">Otevřít nový web</a>
+      <a class="btn btn--line" href="#otazky">Rovnou k otázkám</a>
+    </div>
+    <p class="note"><b>Důležité:</b> Současný web www.ruzafloors.cz zatím zůstává beze změny. Nový web je jen na zkušebním odkazu, Google ho nevidí a zákazníci ho nenajdou. Spustíme ho, až všechno odsouhlasíš.</p>
+  </div>
+
+  <ol class="toc">
+    <li><a href="#prehled"><b>1</b>Co je nového v kostce</a></li>
+    <li><a href="#uvod"><b>2</b>Úvodní stránka</a></li>
+    <li><a href="#vizualizace"><b>3</b>Podlaha na fotce zákazníka</a></li>
+    <li><a href="#asistent"><b>4</b>Chatovací asistent</a></li>
+    <li><a href="#poptavka"><b>5</b>Kalkulačka a poptávky</a></li>
+    <li><a href="#schody"><b>6</b>Konfigurátor schodů</a></li>
+    <li><a href="#dalsi"><b>7</b>Další stránky</a></li>
+    <li><a href="#mobil"><b>8</b>Na mobilu</a></li>
+    <li><a href="#ty"><b>9</b>Co budeš dělat ty</a></li>
+    <li><a href="#otazky"><b>10</b>Otázky k potvrzení</a></li>
+  </ol>
+</div>
+
+<section class="s" id="prehled">
+  <div class="wrap">
+    <span class="num">1 · Přehled</span>
+    <h2>Co je nového <em>v kostce</em></h2>
+    <p class="lead">Web je přehlednější a působí jako zavedená firma. Hlavně ale zákazníkovi pomůže rozhodnout se a rovnou poslat poptávku.</p>
+    <div class="cards">
+      <div class="card"><h3>Nový vzhled</h3><p>Čistý, jednoduchý, stejné písmo jako dnes. Velké fotky tvých skutečných realizací.</p></div>
+      <div class="card"><h3>Podlaha na fotce</h3><p>Zákazník vyfotí pokoj a hned v něm vidí novou podlahu. Tohle konkurence nemá.</p></div>
+      <div class="card"><h3>Asistent</h3><p>Odpovídá na časté dotazy, spočítá cenu a sepíše poptávku. Ve dne i v noci.</p></div>
+      <div class="card"><h3>Kalkulačka</h3><p>Orientační cena montáže hned, bez telefonování. Poptávka přijde i s výpočtem.</p></div>
+      <div class="card"><h3>Konfigurátor schodů</h3><p>Zákazník si „poskládá“ schody: hrana, doplňky, tvar a počet schodů.</p></div>
+      <div class="card"><h3>Ceník, galerie, kvíz</h3><p>Ceník na jednom místě, galerie s filtrem, kvíz „Jaká podlaha je pro mě?“ a průvodce montáží.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s tint" id="uvod">
+  <div class="wrap">
+    <span class="num">2 · Úvodní stránka</span>
+    <h2>Úvodní stránka <em>méně textu, víc fotek</em></h2>
+    <p class="lead">Nahoře je velká fotka tvé realizace a jedno hlavní tlačítko „Objednat zaměření zdarma“. Pod ní jsou tři krátké části: podlahy, schody a stěrky, každá s cenou „od“.</p>
+    <div class="grid">
+      <figure><img class="shot" src="img/d-uvod.jpg" alt="Úvodní stránka nového webu s velkou fotkou a nadpisem Podlahy a schody na klíč" loading="lazy" width="1440" height="900"><figcaption>První, co zákazník uvidí. Menu nahoře je průhledná „skleněná“ lišta, stejně jako na současném webu.</figcaption></figure>
+      <div class="grid grid--2" style="margin-top:0">
+        <figure><img class="shot" src="img/d-sluzby.jpg" alt="Části Podlahy, Schody a Stěrky s cenami od" loading="lazy" width="1440" height="900"><figcaption>Tři služby s cenou „od“ a odkazem na podrobnou stránku.</figcaption></figure>
+        <figure><img class="shot" src="img/d-pomocnici.jpg" alt="Část Nevíte, co vybrat se čtyřmi pomocníky" loading="lazy" width="1440" height="900"><figcaption>„Pomocníci“, kteří zákazníkovi pomůžou vybrat.</figcaption></figure>
+      </div>
+    </div>
+    <p style="margin-top:22px">Dál na úvodu najdeš ukázky zakázek (před a po), recenze z Googlu, kalkulačku s formulářem a nejčastější otázky.</p>
+  </div>
+</section>
+
+<section class="s" id="vizualizace">
+  <div class="wrap">
+    <span class="num">3 · Novinka</span>
+    <h2>Podlaha na fotce <em>zákazníkova pokoje</em></h2>
+    <p class="lead">Tohle je to „wow“, které má zaujmout. Zákazník vyfotí mobilem svůj pokoj a za vteřinu vidí, jak by vypadal s novou podlahou.</p>
+    <div class="grid grid--side">
+      <figure class="vid"><img class="phone" src="img/v-vizualizace.webp" alt="Video: na fotce pokoje se mění dekor podlahy, pak se nahraje jiná fotka a podlaha se položí sama" loading="lazy" width="360" height="702"><figcaption>Video z mobilu: dekory, stromeček, vlastní fotka a porovnání před a po.</figcaption></figure>
+      <div>
+        <h3>Jak to funguje</h3>
+        <ol class="steps">
+          <li><b>Vyfotí pokoj</b> nebo nahraje fotku z galerie.</li>
+          <li><b>Web sám najde podlahu.</b> Pozná ji od nábytku, koberce i zdí a položí do ní nová prkna ve správném směru podle stěn.</li>
+          <li><b>Klepe na dekory:</b> dub, světlý dub, šedý dub, ořech, kouřový dub nebo šedá stěrka. Prkna nebo stromeček.</li>
+          <li><b>Porovná</b> posuvníkem stav dnes a s novou podlahou.</li>
+          <li><b>Pošle s poptávkou.</b> Obrázek se přiloží k formuláři, takže ty hned vidíš místnost i to, co se zákazníkovi líbí.</li>
+        </ol>
+        <p>Když se něco nepovede, zákazník podlahu opraví tahem prstu.</p>
+        <div class="box">
+          <h3>Soukromí</h3>
+          <p>Fotka nikam neodchází, všechno se počítá v telefonu zákazníka. Dostaneš ji, jen když ji zákazník sám přiloží k poptávce. Je to zdarma a bez placených služeb.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid--2">
+      <figure><img class="shot" src="img/d-viz-hotovo.jpg" alt="Vizualizace na počítači: místnost s velkými okny a položenou světlou podlahou" loading="lazy" width="1440" height="900"><figcaption>Na počítači: fotka vlevo, dekory a tlačítka vpravo.</figcaption></figure>
+      <figure><img class="shot" src="img/d-ukazka.jpg" alt="Ukázka vizualizace na úvodní stránce na tmavém pozadí" loading="lazy" width="1440" height="900"><figcaption>Malá ukázka je i na úvodní stránce, ať si toho zákazník všimne.</figcaption></figure>
+    </div>
+    <div class="box"><h3>Tady bych potřeboval tvou pomoc</h3><p>Barvy dekorů jsou zatím ilustrační a na webu je to napsané. Kdybys mi poslal fotky vzorků, které opravdu pokládáš (stačí 5–10, vyfocené shora na denním světle), dám tam přesně ty.</p></div>
+  </div>
+</section>
+
+<section class="s tint" id="asistent">
+  <div class="wrap">
+    <span class="num">4 · Asistent</span>
+    <h2>Chatovací asistent <em>odpovídá hned</em></h2>
+    <p class="lead">Vpravo dole je tlačítko „Poradíme vám“. Asistent zná odpovědi na nejčastější dotazy (ceny, materiály, kam jezdíš, jak dlouho to trvá). Nic si nevymýšlí: na co odpověď nezná, nabídne předat dotaz tobě.</p>
+    <div class="grid grid--side rev">
+      <figure class="vid"><img class="phone" src="img/v-asistent.webp" alt="Video: zákazník se zeptá na cenu schodů, posuvníkem nastaví 17 schodů a vyplní jméno a telefon" loading="lazy" width="360" height="702"><figcaption>Video: zákazník se zeptá na schody, nastaví počet, vidí cenu a nechá kontakt.</figcaption></figure>
+      <div>
+        <h3>Co umí</h3>
+        <ul class="list">
+          <li><b>Spočítá orientační cenu.</b> Zákazník posuvníkem nastaví plochu nebo počet schodů a cena se hned přepočítá.</li>
+          <li><b>Sepíše poptávku:</b> jméno, telefon a případně místo. Přijde ti e-mailem i s výpočtem.</li>
+          <li><b>Poradí s výběrem</b> podlahy a odkáže na fotky realizací.</li>
+          <li>Je tam i tlačítko <b>Zavolat</b>, kdo chce mluvit rovnou s tebou.</li>
+        </ul>
+        <p style="margin-top:14px">Asistent nepoužívá placenou umělou inteligenci. Odpovědi jsou předem napsané, proto nic nestojí a neplete se.</p>
+        <figure style="margin-top:22px"><img class="shot" src="img/d-asistent.jpg" alt="Otevřený asistent na počítači s volbami Spočítat cenu, Chci zaměření zdarma a Poradit s výběrem podlahy" loading="lazy" width="1440" height="900"><figcaption>Asistent na počítači.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="poptavka">
+  <div class="wrap">
+    <span class="num">5 · Poptávky</span>
+    <h2>Kalkulačka <em>a poptávkový formulář</em></h2>
+    <p class="lead">Vlevo zákazník vybere materiál a plochu a hned vidí orientační cenu montáže. Vpravo vyplní kontakt a může přidat až 5 fotek.</p>
+    <figure style="margin-top:28px"><img class="shot" src="img/d-poptavka.jpg" alt="Kalkulačka s cenou od 7 200 Kč a formulář Objednat zaměření zdarma" loading="lazy" width="1440" height="900"><figcaption>Výpočet se do poptávky přidá sám, takže víš, s jakou cenou zákazník počítá.</figcaption></figure>
+    <div class="grid grid--2">
+      <div>
+        <h3>Co ti přijde</h3>
+        <p style="margin-top:8px">E-mail na <b>info@ruzafloors.cz</b> s přehlednou tabulkou: jméno, telefon, místo, co potřebuje, výpočet z kalkulačky a fotky.</p>
+      </div>
+      <div>
+        <h3>Co se ukazuje zákazníkovi</h3>
+        <p style="margin-top:8px">Po odeslání vidí, co bude dál: ozvete se, přijedete změřit a pošlete pevnou cenu. Formulář hlídá chyby, třeba krátké telefonní číslo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s tint" id="schody">
+  <div class="wrap">
+    <span class="num">6 · Schody</span>
+    <h2>Konfigurátor schodů <em>poskládej si sám</em></h2>
+    <p class="lead">Na stránce Schody si zákazník vybere provedení hrany (s nosem nebo bez), doplňky (boční krytí, LED), tvar schodiště a počet schodů. Výsledek pošle jedním klepnutím do poptávky.</p>
+    <figure class="vid" style="margin-top:28px"><img class="shot" src="img/v-konfigurator.webp" alt="Video: v konfigurátoru schodů se přepíná provedení hrany, doplňky a tvar schodiště" loading="lazy" width="720" height="428"><figcaption>Video: konfigurátor schodů na počítači.</figcaption></figure>
+  </div>
+</section>
+
+<section class="s" id="dalsi">
+  <div class="wrap">
+    <span class="num">7 · Další stránky</span>
+    <h2>Další stránky <em>a pomocníci</em></h2>
+    <div class="grid grid--2">
+      <figure><img class="shot" src="img/d-cenik.jpg" alt="Stránka Ceník pokládky podlah a schodů" loading="lazy" width="1440" height="900"><figcaption><b>Ceník:</b> všechny ceny montáže na jednom místě. Ceny se mění na jediném místě a projeví se všude, i v asistentovi a kalkulačce.</figcaption></figure>
+      <figure><img class="shot" src="img/d-galerie.jpg" alt="Galerie realizací s filtrem Vše, Schody, Podlahy, Stěrky" loading="lazy" width="1440" height="900"><figcaption><b>Galerie:</b> tvoje fotky s filtrem schody, podlahy a stěrky. Fotka se po klepnutí zvětší.</figcaption></figure>
+      <figure><img class="shot" src="img/d-kviz.jpg" alt="Kvíz Jaká podlaha je pro mě s otázkou Kam podlahu potřebujete" loading="lazy" width="1440" height="900"><figcaption><b>Kvíz „Jaká podlaha je pro mě?“:</b> 5 otázek a doporučení materiálu s cenou.</figcaption></figure>
+      <figure><img class="shot" src="img/d-schody-konf.jpg" alt="Konfigurátor schodů s fotkou a volbami" loading="lazy" width="1440" height="900"><figcaption><b>Stránky služeb:</b> podlahy, schody, stěrky, epoxid do garáže, renovace schodů, vinyl do stromečku a další.</figcaption></figure>
+    </div>
+    <ul class="list" style="margin-top:26px">
+      <li><b>O nás</b> a <b>Kontakt</b>: kdo jsi, kam jezdíš, jak se ozvat.</li>
+      <li><b>Průvodce montáží</b>: jak se na pokládku připravit a jak se o podlahu starat (jde i vytisknout).</li>
+      <li><b>Blog</b> s články, které pomáhají ve vyhledávání na Googlu.</li>
+      <li><b>Anglická verze</b> pro cizince v Praze.</li>
+      <li><b>Lišta s cookies</b> podle zákona, s možností vše odmítnout.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="s tint" id="mobil">
+  <div class="wrap">
+    <span class="num">8 · Mobil</span>
+    <h2>Na mobilu <em>to hlavní</em></h2>
+    <p class="lead">Většina lidí web otevře v telefonu, proto je na mobil udělaný především. Dole je pořád lišta s tlačítky „Zavolat“ a „Zaměření zdarma“.</p>
+    <div class="grid grid--2" style="max-width:780px">
+      <figure><img class="phone" src="img/m-uvod.jpg" alt="Úvodní stránka na mobilu" loading="lazy" width="390" height="844"><figcaption>Úvod na mobilu.</figcaption></figure>
+      <figure><img class="phone" src="img/m-menu.jpg" alt="Otevřené menu na mobilu" loading="lazy" width="390" height="844"><figcaption>Menu se otevře jako skleněná karta.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="ty">
+  <div class="wrap narrow">
+    <span class="num">9 · Pro tebe</span>
+    <h2>Co budeš dělat <em>ty</em></h2>
+    <ol class="steps" style="margin-top:24px">
+      <li><b>Odpovídat na poptávky</b>, které přijdou na info@ruzafloors.cz. Nic jiného se měnit nemusí.</li>
+      <li><b>Jednou potvrdit e-mail.</b> Při první poptávce přijde na info@ruzafloors.cz zpráva od služby FormSubmit s tlačítkem pro aktivaci. Stačí na něj jednou kliknout, jinak další poptávky nedorazí.</li>
+      <li><b>Občas nahlásit volný termín</b> (třeba „od 14. dubna“). Na webu se pak ukáže nejbližší volný termín. Je to dobrovolné.</li>
+      <li><b>Posílat fotky nových zakázek</b>, nejlépe před a po. Hotová zakázka na webu prodává nejvíc.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="s tint" id="otazky">
+  <div class="wrap narrow">
+    <span class="num">10 · Otázky</span>
+    <h2>Potřebuju od tebe <em>potvrdit</em></h2>
+    <p class="lead">U každého řádku klepni „Sedí“, nebo „Upravit“ a napiš, jak to má být. Nakonec klepni na „Poslat odpovědi“ a pošli mi je přes WhatsApp. Odpovědi se ukládají v tomhle telefonu, takže to můžeš vyplňovat postupně.</p>
+
+    <form class="q" id="q">
+      <h3>Ceny montáže</h3>
+      <p class="hint">Ceny jsou bez materiálu a na webu se uvádějí jako „od“.</p>
+      <div data-items="ceny"></div>
+
+      <h3>Příplatky</h3>
+      <p class="hint">Teď se u nich píše „upřesníme po zaměření“. Když napíšeš cenu, začne se přičítat v kalkulačce.</p>
+      <div data-items="priplatky"></div>
+
+      <h3>Údaje o firmě</h3>
+      <p class="hint">Tohle všechno na webu je, tak to musí být pravda.</p>
+      <div data-items="udaje"></div>
+
+      <h3>Zakázky na webu</h3>
+      <p class="hint">Připravil jsem čtyři ukázkové zakázky. Zveřejním je, až potvrdíš popis a místo.</p>
+      <div data-items="zakazky"></div>
+
+      <div class="item">
+        <label class="item__t" for="q-jine">Ještě něco, co chceš změnit nebo doplnit?</label>
+        <textarea id="q-jine" name="jine" rows="3" placeholder="Cokoli, co tě na webu napadne"></textarea>
+      </div>
+
+      <div class="send">
+        <div class="btns">
+          <button type="button" class="btn" data-wa>Poslat odpovědi přes WhatsApp</button>
+          <button type="button" class="btn btn--line" data-copy>Zkopírovat odpovědi</button>
+        </div>
+        <p><span class="prog" data-prog></span> <span data-msg></span></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Připraveno pro RuzaFloors · prosinec 2026 · Zkušební web: <a href="https://xdxdxdxdviktor.github.io/" target="_blank" rel="noopener">xdxdxdxdviktor.github.io</a></div>
+</footer>
+
+<script>
+  var Q = {
+    ceny: [
+      ['Vinyl plovoucí (click)', 'od 180 Kč/m²'],
+      ['Vinyl lepený', 'od 250 Kč/m²'],
+      ['Laminát', 'od 150 Kč/m²'],
+      ['Dřevo a parkety', 'od 350 Kč/m²'],
+      ['Vinyl do stromečku', 'o 20–40 % víc než rovná pokládka'],
+      ['Epoxidová stěrka do garáže', 'od 400 Kč/m²'],
+      ['Vinylové schody na míru', 'od 800 Kč za schod'],
+      ['Renovace starých schodů', 'od 800 Kč za schod'],
+    ],
+    priplatky: [
+      ['Dodání materiálu', 'podle dekoru'],
+      ['Demontáž a odvoz staré podlahy', 'po zaměření'],
+      ['Vyrovnání podkladu stěrkou', 'po zaměření'],
+      ['Soklové lišty', 'po zaměření'],
+      ['Boční krytí schodů a soklové lišty', 'po zaměření'],
+      ['LED podsvícení schodů', 'po zaměření'],
+      ['Odstranění starého povrchu schodů', 'po zaměření'],
+      ['Broušení a oprava betonu (garáž)', 'po zaměření'],
+    ],
+    udaje: [
+      ['Praxe', 'V Praze a okolí už přes 10 let'],
+      ['Záruka na práci', '24 měsíců (v obchodních podmínkách)'],
+      ['Platnost nabídky', 'Nabídka platí 30 dní'],
+      ['Odpověď na poptávku', 'Ozveme se zpravidla do 24 hodin'],
+      ['Pracovní doba', 'Po–Pá 8:00–18:00'],
+      ['Kam jezdíš', 'Praha a okolí (kam až přesně?)'],
+      ['Schodiště za 1 den', 'Standardní schodiště s 10–16 schody zvládneme zpravidla za 1 den'],
+      ['Stěrka', 'Rovinnost ±2 mm, podlaha se dá pokládat za 24–48 hodin'],
+      ['Laminát', 'Třída odolnosti AC3–AC5'],
+      ['Zaměření', 'Zdarma a nezávazně, s sebou vzorníky'],
+      ['Pevná cena', 'Po zaměření pošleme pevnou cenu včetně materiálu, dopravy a práce'],
+      ['WhatsApp', 'Na čísle +420 776 830 821 jsi k zastižení i přes WhatsApp'],
+      ['Fotka v ložnici na webu', 'Je tam dřevěná podlaha (ne vinyl)?'],
+    ],
+    zakazky: [
+      ['Obklad točitého schodiště v dekoru dřeva', 'Praha 6'],
+      ['Rekonstrukce betonových schodů', 'Praha 2'],
+      ['Kobercová podlaha s logem ve vstupní hale', 'Praha 4'],
+      ['Lepená vinylová podlaha včetně schodů', 'kde to bylo?'],
+    ],
+  };
+  var KEY = 'rf-otazky-v1', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var n = 0;
+  Object.keys(Q).forEach(function (g) {
+    var box = document.querySelector('[data-items="' + g + '"]');
+    Q[g].forEach(function (q) {
+      var id = 'q' + n++, s = saved[id] || {};
+      var el = document.createElement('div');
+      el.className = 'item';
+      el.dataset.id = id;
+      el.innerHTML = '<div class="item__t">' + q[0] + '<small>' + q[1] + '</small></div>' +
+        '<div class="item__a" role="radiogroup" aria-label="' + q[0] + '">' +
+        '<label class="pill"><input type="radio" name="' + id + '" value="ano"' + (s.v === 'ano' ? ' checked' : '') + '><span>Sedí</span></label>' +
+        '<label class="pill"><input type="radio" name="' + id + '" value="upravit"' + (s.v === 'upravit' ? ' checked' : '') + '><span>Upravit</span></label></div>' +
+        '<input type="text" data-fix aria-label="Jak to má být: ' + q[0] + '" placeholder="Jak to má být?"' + (s.v === 'upravit' ? '' : ' hidden') + '>';
+      el.querySelector('[data-fix]').value = s.t || '';
+      el.dataset.q = q[0];
+      el.dataset.now = q[1];
+      box.appendChild(el);
+    });
+  });
+  var form = document.getElementById('q'), total = n;
+  var jine = document.getElementById('q-jine');
+  jine.value = saved.jine || '';
+  function collect() {
+    var out = {}, done = 0;
+    form.querySelectorAll('.item[data-id]').forEach(function (el) {
+      var r = el.querySelector('input:checked'), t = el.querySelector('[data-fix]');
+      t.hidden = !(r && r.value === 'upravit');
+      out[el.dataset.id] = { v: r ? r.value : '', t: t.value };
+      if (r) done++;
+    });
+    out.jine = jine.value;
+    try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
+    document.querySelector('[data-prog]').textContent = 'Vyplněno ' + done + ' z ' + total + '.';
+    return out;
+  }
+  function text() {
+    var lines = ['Odpovědi k novému webu RuzaFloors', ''];
+    Object.keys(Q).forEach(function (g) {
+      lines.push({ ceny: 'CENY MONTÁŽE', priplatky: 'PŘÍPLATKY', udaje: 'ÚDAJE O FIRMĚ', zakazky: 'ZAKÁZKY' }[g]);
+      document.querySelectorAll('[data-items="' + g + '"] .item').forEach(function (el) {
+        var r = el.querySelector('input:checked'), t = el.querySelector('[data-fix]').value.trim();
+        var a = !r ? '(nevyplněno)' : r.value === 'ano' ? 'sedí' : 'UPRAVIT: ' + (t || '(nenapsáno jak)');
+        lines.push('- ' + el.dataset.q + ' (' + el.dataset.now + '): ' + a);
+      });
+      lines.push('');
+    });
+    if (jine.value.trim()) lines.push('JINÉ:', jine.value.trim());
+    return lines.join('\n');
+  }
+  form.addEventListener('input', collect);
+  form.addEventListener('change', collect);
+  collect();
+  var msg = document.querySelector('[data-msg]');
+  document.querySelector('[data-wa]').addEventListener('click', function () {
+    collect();
+    window.open('https://wa.me/?text=' + encodeURIComponent(text()), '_blank', 'noopener');
+  });
+  document.querySelector('[data-copy]').addEventListener('click', function () {
+    collect();
+    var t = text();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      msg.textContent = 'Zkopírováno, stačí vložit do zprávy.';
+    }, function () {
+      var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove();
+      msg.textContent = 'Zkopírováno, stačí vložit do zprávy.';
+    });
+  });
+</script>
+</body>
+</html>
